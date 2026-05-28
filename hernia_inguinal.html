@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hérnia Inguinal — Resumo Cirúrgico Completo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:#0d0f14; --bg2:#13151c; --bg3:#1a1d26; --border:#252836;
+    --text:#c9cdd8; --text-dim:#6b7280;
+    --orange:#f97316; --orange-dim:#431a06; --orange-bg:#1c1208;
+    --purple:#a855f7; --purple-dim:#3b1668; --purple-bg:#17102a;
+    --cyan:#22d3ee;  --cyan-dim:#064e5a;  --cyan-bg:#071318;
+    --red:#ef4444; --green:#22c55e; --yellow:#eab308;
+    --sky:#38bdf8; --sky-dim:#0c4a6e; --sky-bg:#0a1929;
+  }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:14px; line-height:1.7; }
+
+  /* ── HEADER ── */
+  .header {
+    background:linear-gradient(135deg,#0d0f14 0%,#0a1929 50%,#17102a 100%);
+    border-bottom:1px solid var(--border); padding:2rem; position:relative; overflow:hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-50%; right:-10%;
+    width:600px; height:600px;
+    background:radial-gradient(circle,rgba(56,189,248,.08) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .header-tag { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--sky); text-transform:uppercase; letter-spacing:3px; margin-bottom:.5rem; }
+  .header h1 { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:-1px; line-height:1.1; }
+  .header h1 span { color:var(--orange); }
+  .header-meta { display:flex; gap:1.5rem; margin-top:1rem; flex-wrap:wrap; }
+  .meta-pill { background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:.3rem .8rem; font-size:11px; font-family:'JetBrains Mono',monospace; color:var(--text-dim); }
+  .meta-pill.orange { border-color:var(--orange); color:var(--orange); }
+  .meta-pill.purple { border-color:var(--purple); color:var(--purple); }
+  .meta-pill.sky    { border-color:var(--sky);    color:var(--sky); }
+
+  /* ── LEGEND ── */
+  .legend { display:flex; gap:1.5rem; padding:.8rem 2rem; background:var(--bg2); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .legend-item { display:flex; align-items:center; gap:.5rem; font-size:12px; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+  .dot-orange{background:var(--orange);} .dot-purple{background:var(--purple);}
+  .dot-cyan{background:var(--cyan);}     .dot-sky{background:var(--sky);}
+
+  /* ── LAYOUT ── */
+  .container { max-width:1100px; margin:0 auto; padding:2rem; }
+
+  /* ── SECTIONS ── */
+  .section { background:var(--bg2); border:1px solid var(--border); border-radius:12px; margin-bottom:1.5rem; overflow:hidden; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; cursor:pointer; user-select:none; background:var(--bg3); border-bottom:1px solid var(--border); transition:background .2s; }
+  .section-header:hover { background:#1f2233; }
+  .section-title { display:flex; align-items:center; gap:.75rem; font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:#fff; }
+  .section-num { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); background:var(--bg); padding:.2rem .5rem; border-radius:4px; }
+  .chevron { color:var(--text-dim); transition:transform .3s; font-size:18px; }
+  .section.open .chevron { transform:rotate(180deg); }
+  .section-body { padding:1.5rem; display:none; }
+  .section.open .section-body { display:block; }
+
+  /* ── CALLOUTS ── */
+  .o { background:var(--orange-bg); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:.75rem 1rem; margin:.75rem 0; color:#fde8d3; }
+  .p { background:var(--purple-bg); border-left:3px solid var(--purple); border-radius:0 8px 8px 0; padding:.75rem 1rem; margin:.75rem 0; color:#e9d5ff; }
+  .c { background:var(--cyan-bg);   border-left:3px solid var(--cyan);   border-radius:0 8px 8px 0; padding:.75rem 1rem; margin:.75rem 0; color:#cffafe; }
+  .s { background:var(--sky-bg);    border-left:3px solid var(--sky);    border-radius:0 8px 8px 0; padding:.75rem 1rem; margin:.75rem 0; color:#e0f2fe; }
+
+  .label { font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:1px; margin-bottom:.4rem; font-weight:700; }
+  .label.o{color:var(--orange);background:none;border:none;padding:0;margin:0 0 .3rem 0;}
+  .label.p{color:var(--purple);background:none;border:none;padding:0;margin:0 0 .3rem 0;}
+  .label.c{color:var(--cyan);  background:none;border:none;padding:0;margin:0 0 .3rem 0;}
+  .label.s{color:var(--sky);   background:none;border:none;padding:0;margin:0 0 .3rem 0;}
+
+  .simple { font-size:12px; color:var(--text-dim); font-style:italic; margin-top:.25rem; }
+  .simple::before { content:'👶 '; }
+
+  /* ── HEADINGS ── */
+  h3 { font-family:'Syne',sans-serif; font-size:.95rem; font-weight:700; color:var(--orange); margin:1.5rem 0 .75rem; padding-bottom:.3rem; border-bottom:1px solid var(--orange-dim); }
+  h3:first-child { margin-top:0; }
+  h4 { font-family:'Syne',sans-serif; font-size:.85rem; font-weight:600; color:var(--sky); margin:1rem 0 .5rem; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x:auto; margin:1rem 0; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:var(--bg3); color:var(--orange); font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.5px; padding:.6rem .75rem; text-align:left; border:1px solid var(--border); }
+  td { padding:.6rem .75rem; border:1px solid var(--border); vertical-align:top; line-height:1.5; }
+  tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+  tr:hover td { background:rgba(249,115,22,.04); }
+
+  /* ── STEPS ── */
+  .steps { counter-reset:step; list-style:none; }
+  .steps li { counter-increment:step; display:flex; gap:1rem; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+  .steps li:last-child { border-bottom:none; }
+  .step-num { flex-shrink:0; width:32px; height:32px; background:var(--orange-dim); color:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; }
+  .step-content { flex:1; }
+  .step-title { font-weight:600; color:#fff; margin-bottom:.25rem; }
+
+  /* ── LISTS ── */
+  ul { list-style:none; }
+  ul li { padding:.25rem 0; padding-left:1rem; position:relative; }
+  ul li::before { content:'▸'; position:absolute; left:0; color:var(--orange); }
+  ul.c-list li::before { color:var(--cyan); }
+  ul.p-list li::before { color:var(--purple); }
+  ul.s-list li::before { color:var(--sky); }
+
+  /* ── LAYOUT HELPERS ── */
+  .twoCol   { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .threeCol { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .divider  { height:1px; background:var(--border); margin:1.25rem 0; }
+
+  /* ── HIGHLIGHTS ── */
+  .highlight   { color:var(--orange); font-weight:600; }
+  .highlight-p { color:var(--purple); font-weight:600; }
+  .highlight-c { color:var(--cyan);   font-weight:600; }
+  .highlight-s { color:var(--sky);    font-weight:600; }
+
+  /* ── BANCA BADGE ── */
+  .banca { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; background:var(--purple-dim); color:var(--purple); border-radius:4px; padding:.1rem .4rem; margin-left:.4rem; font-weight:700; vertical-align:middle; }
+
+  /* ── HANDS GRID ── */
+  .hands-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+  .hand-card { background:var(--bg3); border-radius:10px; padding:1rem; border:1px solid var(--border); }
+  .hand-title { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:.75rem; padding-bottom:.4rem; border-bottom:1px solid var(--border); }
+  .hand-left .hand-title  { color:var(--cyan); }
+  .hand-right .hand-title { color:var(--orange); }
+  .hand-item { font-size:13px; margin-bottom:.4rem; padding-left:.75rem; position:relative; }
+  .hand-item::before { content:'▸'; position:absolute; left:0; color:var(--text-dim); }
+
+  /* ── ANATOMY BOX ── */
+  .anatomy-box { background:var(--sky-bg); border:1px solid var(--sky-dim); border-radius:12px; padding:1rem; margin:.75rem 0; }
+  .anatomy-title { font-family:'Syne',sans-serif; font-weight:700; color:var(--sky); font-size:.9rem; margin-bottom:.75rem; }
+  .anatomy-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; }
+  .anatomy-item { font-size:13px; }
+  .anatomy-lbl { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--sky); text-transform:uppercase; letter-spacing:1px; margin-bottom:.2rem; }
+
+  /* ── COMPARISON BOX ── */
+  .compare-header { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.5rem; margin-bottom:.4rem; }
+  .compare-hcell { font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; font-weight:700; padding:.4rem .6rem; border-radius:6px 6px 0 0; }
+  .compare-hcell.feature { color:var(--text-dim); }
+  .compare-hcell.direta  { background:rgba(249,115,22,.12); color:var(--orange); }
+  .compare-hcell.indireta{ background:rgba(56,189,248,.12); color:var(--sky); }
+
+  /* ── COMPLICATION CARDS ── */
+  .comp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.75rem; margin:1rem 0; }
+  .comp-card { background:var(--bg3); border-radius:10px; padding:.9rem; border:1px solid var(--border); }
+  .comp-card.intra   { border-top:2px solid var(--red); }
+  .comp-card.precoce { border-top:2px solid var(--yellow); }
+  .comp-card.tardia  { border-top:2px solid var(--text-dim); }
+  .comp-header { font-weight:600; color:#fff; font-size:13px; margin-bottom:.5rem; }
+  .comp-type { font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; margin-bottom:.4rem; }
+  .comp-card.intra   .comp-type { color:var(--red); }
+  .comp-card.precoce .comp-type { color:var(--yellow); }
+  .comp-card.tardia  .comp-type { color:var(--text-dim); }
+
+  /* ── MNEMONIC GRID ── */
+  .mnem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1rem 0; }
+  .mnem-card { background:var(--cyan-bg); border:1px solid var(--cyan-dim); border-radius:12px; padding:1rem; }
+  .mnem-word { font-family:'JetBrains Mono',monospace; font-size:1.3rem; font-weight:700; color:var(--cyan); margin-bottom:.75rem; letter-spacing:2px; }
+  .mnem-line { font-size:13px; margin-bottom:.3rem; }
+  .mnem-letter { color:var(--cyan); font-weight:700; margin-right:.5rem; }
+
+  /* ── TECHNIQUE CARD ── */
+  .tech-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1rem 0; }
+  .tech-card { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+  .tech-card-title { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:.5rem; }
+  .tech-card.licht .tech-card-title { color:var(--orange); }
+  .tech-card.tep   .tech-card-title { color:var(--sky); }
+  .tech-card.tapp  .tech-card-title { color:var(--purple); }
+  .tech-card.bass  .tech-card-title { color:var(--text-dim); }
+  .tech-badge { font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; border-radius:4px; padding:.1rem .4rem; display:inline-block; margin-bottom:.5rem; }
+  .tech-card.licht .tech-badge { background:var(--orange-dim); color:var(--orange); }
+  .tech-card.tep   .tech-badge { background:var(--sky-dim);    color:var(--sky); }
+  .tech-card.tapp  .tech-badge { background:var(--purple-dim); color:var(--purple); }
+  .tech-card.bass  .tech-badge { background:var(--bg);         color:var(--text-dim); border:1px solid var(--border); }
+
+  /* ── NYHUS TABLE ── */
+  .nyhus-grid { display:grid; grid-template-columns:auto 1fr 1fr; gap:.35rem .75rem; align-items:start; font-size:13px; }
+  .ng-type { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--orange); }
+
+  /* ── REFS ── */
+  .refs { margin-top:1.5rem; padding:1rem; background:var(--bg3); border-radius:8px; font-size:12px; color:var(--text-dim); border:1px solid var(--border); }
+  .refs strong { color:var(--text); display:block; margin-bottom:.5rem; }
+
+  @media (max-width:700px) {
+    .twoCol,.threeCol,.hands-grid,.anatomy-grid { grid-template-columns:1fr; }
+    .header h1 { font-size:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">// resumo cirúrgico completo · carolina · 2026</div>
+  <h1>Hérnia <span>Inguinal</span></h1>
+  <div class="header-meta">
+    <span class="meta-pill orange">Sabiston Cap. 44</span>
+    <span class="meta-pill orange">Zollinger Cap. 61–63</span>
+    <span class="meta-pill sky">Netter Prancha 250–252</span>
+    <span class="meta-pill purple">HCPA · GHC · Santa Casa · PUC-RS · AMRIGS</span>
+    <span class="meta-pill">EHS Guidelines 2023</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-orange"></div><span>Laranja = Conteúdo principal</span></div>
+  <div class="legend-item"><div class="legend-dot dot-purple"></div><span>Roxo = High-yield banca</span></div>
+  <div class="legend-item"><div class="legend-dot dot-cyan"></div><span>Ciano = Mnemônico / dica</span></div>
+  <div class="legend-item"><div class="legend-dot dot-sky"></div><span>Azul = Anatomia cirúrgica</span></div>
+</div>
+
+<div class="container">
+
+<!-- ═══ SEÇÃO 1 — QUADRO CLÍNICO & DIAGNÓSTICO ═══ -->
+<div class="section open">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">01</span>Epidemiologia, Quadro Clínico & Diagnóstico</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Epidemiologia</h3>
+    <div class="o">
+      <div class="label o">DADOS ESSENCIAIS</div>
+      <div class="threeCol">
+        <div>
+          <strong>Incidência</strong>
+          <ul>
+            <li>75% de todas as hérnias abdominais</li>
+            <li>Procedimento mais comum em cirurgia geral</li>
+            <li>Risco ao longo da vida: ♂ 27% · ♀ 3%</li>
+            <li>+25 milhões de cirurgias/ano no mundo</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Mais comum por tipo</strong>
+          <ul>
+            <li><span class="highlight">Indireta</span> = mais comum em todas as idades</li>
+            <li><span class="highlight">Direta</span> = idosos, esforço crônico</li>
+            <li>Femoral = ♀, risco alto de encarceramento</li>
+            <li>Bilateral: 15–20% dos casos</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Fatores de Risco</strong>
+          <ul>
+            <li>Sexo masculino</li>
+            <li>Idade avançada (direta)</li>
+            <li>Esforço crônico: tosse, constipação, prostatismo</li>
+            <li>Tabagismo (↓ colágeno)</li>
+            <li>Obesidade</li>
+            <li>HF positiva</li>
+            <li>Cirurgia prévia (recorrente)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Quadro Clínico</h3>
+    <div class="twoCol">
+      <div>
+        <div class="o">
+          <div class="label o">APRESENTAÇÃO TÍPICA</div>
+          <ul>
+            <li><strong>Abaulamento</strong> inguinal que aparece com esforço (Valsalva) e desaparece em repouso ou decúbito</li>
+            <li>Dor ou desconforto local (piora com esforço, melhora com repouso)</li>
+            <li>Sensação de peso ou pressão na virilha</li>
+            <li>Hérnia inguinoescrotal: descida para o escroto</li>
+          </ul>
+        </div>
+        <div class="s">
+          <div class="label s">EXAME FÍSICO</div>
+          <ul class="s-list">
+            <li>Inspeção em ortostase com Valsalva (pedir ao paciente para tossir)</li>
+            <li>Palpação do anel inguinal externo com dedo indicador (via escroto no ♂)</li>
+            <li>Hérnia direta: impulso em direção à ponta do dedo</li>
+            <li>Hérnia indireta: impulso vem <em>pelo canal</em>, bate na lateral do dedo</li>
+            <li>Redutibilidade: reduz espontaneamente ou à manobra</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h4>Diagnóstico Diferencial</h4>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Condição</th><th>Diferenciação</th></tr>
+            <tr><td>Hérnia femoral</td><td>Abaixo do ligamento inguinal, medial à veia femoral · ♀ · alto risco encarceramento</td></tr>
+            <tr><td>Hidrocele</td><td>Transluminação (+) · não reduz · não impulsiona com tosse</td></tr>
+            <tr><td>Varicocele</td><td>"Saco de minhocas" · desaparece deitado · lado E predomina</td></tr>
+            <tr><td>Lipoma do cordão</td><td>Consistência gordurosa · não reduz · não impulsiona</td></tr>
+            <tr><td>Linfonodomegalia</td><td>Consistência endurecida · ausência de impulso</td></tr>
+            <tr><td>Criptorquidia</td><td>Ausência de testículo escrotal · massa no canal</td></tr>
+            <tr><td>Hematoma / abscesso</td><td>Contexto clínico</td></tr>
+          </table>
+        </div>
+
+        <h4>Exames Complementares</h4>
+        <div class="o">
+          <div class="label o">DIAGNÓSTICO CLÍNICO NA MAIORIA DOS CASOS</div>
+          <ul>
+            <li><strong>USG inguinal:</strong> 1ª escolha em dúvida diagnóstica · sensível para identificar conteúdo e tipo</li>
+            <li><strong>TC:</strong> hérnias complexas, recidivadas, diagnóstico diferencial difícil</li>
+            <li><strong>RNM:</strong> atletas com dor inguinal crônica (sports hernia)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Complicações da Hérnia Não Tratada</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Complicação</th><th>Definição</th><th>Conduta</th><th>Urgência</th></tr>
+        <tr>
+          <td><strong>Encarceramento</strong></td>
+          <td>Conteúdo herniário não redutível, SEM comprometimento vascular</td>
+          <td>Tentativa de redução manual (taxis) → cirurgia eletiva urgente</td>
+          <td style="color:var(--yellow);">Urgente</td>
+        </tr>
+        <tr>
+          <td><strong>Estrangulamento</strong></td>
+          <td>Comprometimento vascular do conteúdo → isquemia → necrose</td>
+          <td>Cirurgia de <strong>emergência imediata</strong>. NÃO reduzir manualmente!</td>
+          <td style="color:var(--red);">Emergência</td>
+        </tr>
+        <tr>
+          <td><strong>Obstrução intestinal</strong></td>
+          <td>Conteúdo de alça obstrui lúmen intestinal</td>
+          <td>Cirurgia de urgência · avaliar viabilidade intestinal</td>
+          <td style="color:var(--red);">Urgente</td>
+        </tr>
+      </table>
+    </div>
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD — ENCARCERAMENTO vs. ESTRANGULAMENTO</div>
+      <strong>Hérnia femoral</strong> tem o <strong>maior risco de estrangulamento</strong> (40–60%) de todas as hérnias inguinofemoral — orifício femoral é rígido e pequeno. Por isso, <em>toda hérnia femoral é indicação cirúrgica</em>, mesmo assintomática. <span class="banca">AMRIGS</span> <span class="banca">HCPA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 2 — ANATOMIA ═══ -->
+<div class="section open">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">02</span>Anatomia Cirúrgica da Região Inguinal</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Canal Inguinal</h3>
+    <div class="anatomy-box">
+      <div class="anatomy-title">⬡ Limites do Canal Inguinal (4cm · paralelo ao ligamento inguinal)</div>
+      <div class="anatomy-grid">
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Parede Anterior</div>
+          Aponeurose do m. <strong>oblíquo externo</strong> (em toda a extensão) + fibras do oblíquo interno (lateralmente)
+        </div>
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Parede Posterior (assoalho)</div>
+          <strong>Fáscia transversal</strong> (lateralmente) + <strong>tendão conjunto</strong> — conjoint tendon (medialmente). Aqui fica o ponto fraco da hérnia direta!
+        </div>
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Teto (Parede Superior)</div>
+          Fibras arqueadas do m. <strong>oblíquo interno</strong> + m. <strong>transverso do abdome</strong>
+        </div>
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Assoalho (Parede Inferior)</div>
+          <strong>Ligamento inguinal</strong> (Poupart) + <strong>ligamento lacunar</strong> (Gimbernat) medialmente
+        </div>
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Orifício Profundo (Interno)</div>
+          Abertura na <strong>fáscia transversal</strong>, <span class="highlight-s">lateral</span> aos vasos epigástricos inferiores → passagem da hérnia <strong>indireta</strong>
+        </div>
+        <div class="anatomy-item">
+          <div class="anatomy-lbl">Orifício Superficial (Externo)</div>
+          Abertura na aponeurose do <strong>oblíquo externo</strong>, acima e lateral ao tubérculo púbico
+        </div>
+      </div>
+    </div>
+    <div class="simple">O canal inguinal é um "túnel" de 4cm que vai de dentro da barriga (anel interno) até a pele da virilha (anel externo). Por ele passam o cordão espermático nos homens e o ligamento redondo nas mulheres.</div>
+
+    <h3>Triângulo de Hesselbach — O Mais Cobrado!</h3>
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD — CAI EM TODAS AS BANCAS RS</div>
+      <div class="twoCol">
+        <div>
+          <strong>Limites do Triângulo de Hesselbach:</strong>
+          <ul class="p-list" style="margin-top:.5rem;">
+            <li><span class="highlight-p">Lateral:</span> Vasos epigástricos inferiores (artéria + veia)</li>
+            <li><span class="highlight-p">Medial:</span> Borda lateral do músculo reto abdominal (bainha do reto)</li>
+            <li><span class="highlight-p">Inferior:</span> Ligamento inguinal (metade medial)</li>
+          </ul>
+          <div style="margin-top:.75rem;font-size:13px;">
+            <strong>Assoalho do triângulo</strong> = fáscia transversal → ponto fraco da hérnia direta.
+          </div>
+        </div>
+        <div>
+          <div class="c">
+            <div class="label c">MNEMÔNICO — LIMITES</div>
+            <strong>"MIVE"</strong><br>
+            <strong>M</strong>edial = músculo Reto<br>
+            <strong>I</strong>nferior = ligamento Inguinal<br>
+            <strong>V</strong>asos epigástricos (lateral)<br>
+            <strong>E</strong>spaço = onde a direta passa!
+          </div>
+          <div style="margin-top:.5rem;font-size:13px;color:var(--text-dim);">
+            Hérnia <strong style="color:var(--orange)">Direta</strong> = passa <strong>através</strong> do triângulo (medial aos vasos epigástricos)<br>
+            Hérnia <strong style="color:var(--sky)">Indireta</strong> = passa <strong>pelo anel profundo</strong>, <em>lateral</em> aos vasos epigástricos
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="simple">O triângulo de Hesselbach é como uma "janela fraca" na barriga. A hérnia direta passa por dentro dessa janela; a indireta passa por uma porta (anel inguinal profundo) que fica do lado de fora dela.</div>
+
+    <h3>Estruturas do Canal Inguinal (Conteúdo)</h3>
+    <div class="twoCol">
+      <div>
+        <h4>Homem — Cordão Espermático</h4>
+        <div class="s">
+          <div class="label s">ESTRUTURAS DO CORDÃO</div>
+          <ul class="s-list">
+            <li><strong>Ducto deferente</strong> (vas deferens) — estrutura mais importante a preservar</li>
+            <li>Artéria testicular (ramo da aorta)</li>
+            <li>Artéria do ducto deferente</li>
+            <li>Artéria cremastérica</li>
+            <li>Plexo pampiniforme (veias testiculares)</li>
+            <li>Nervo genitofemoral (ramo genital)</li>
+            <li>Linfáticos testiculares</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h4>Nervos da Região — Preservar!</h4>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Nervo</th><th>Origem</th><th>Território</th><th>Lesão</th></tr>
+            <tr><td><strong>Ilioinguinal</strong></td><td>L1</td><td>Raiz do pênis + escroto sup. / grande lábio + face medial coxa</td><td>Hipoestesia escroto / grande lábio</td></tr>
+            <tr><td><strong>Iliohipogástrico</strong></td><td>L1</td><td>Região suprapúbica e glútea</td><td>Hipoestesia suprapúbica</td></tr>
+            <tr><td><strong>Genitofemoral</strong></td><td>L1–L2</td><td>Ramo genital (escroto) + ramo femoral (triângulo femoral)</td><td>Hipoestesia escroto + face ant. coxa</td></tr>
+            <tr><td><strong>Cutâneo lat. coxa</strong></td><td>L2–L3</td><td>Face anterolateral da coxa</td><td>Meralgia parestésica</td></tr>
+          </table>
+        </div>
+        <div class="p" style="margin-top:.5rem;">
+          <div class="label p">⭐ DICA CIRÚRGICA</div>
+          Na Lichtenstein: identificar e preservar o n. <strong>ilioinguinal</strong> na face anterior do cordão. Lesão → dor crônica neuropática pós-op (complicação mais comum a longo prazo). <span class="banca">HCPA 2022</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Orifício Miopectíneo de Fruchaud — Conceito Fundamental</h3>
+    <div class="s">
+      <div class="label s">BASE ANATÔMICA DAS CORREÇÕES LAPAROSCÓPICAS</div>
+      O <strong>orifício miopectíneo</strong> é uma zona de fraqueza única na parede abdominal inferior, por onde passam TODOS os tipos de hérnia inguinofemoral (direta, indireta e femoral). Seus limites são:
+      <div class="threeCol" style="margin-top:.75rem;gap:.5rem;">
+        <div style="background:rgba(56,189,248,.08);border-radius:8px;padding:.6rem;font-size:13px;">
+          <strong style="color:var(--sky);">Superior</strong><br>Músculo ilíaco + transverso do abdome
+        </div>
+        <div style="background:rgba(56,189,248,.08);border-radius:8px;padding:.6rem;font-size:13px;">
+          <strong style="color:var(--sky);">Inferior</strong><br>Ramo superior do púbis + ligamento de Cooper (pectíneo)
+        </div>
+        <div style="background:rgba(56,189,248,.08);border-radius:8px;padding:.6rem;font-size:13px;">
+          <strong style="color:var(--sky);">Medial</strong><br>Músculo reto abdominal + bainha do reto
+        </div>
+      </div>
+      <div style="margin-top:.6rem;font-size:13px;color:#e0f2fe;">
+        A tela nas correções laparoscópicas (TEP/TAPP) cobre <strong>todo o orifício miopectíneo</strong> → prevenção de todos os tipos de hérnia com um único reparo. <span class="banca">PUC-RS</span>
+      </div>
+    </div>
+    <div class="simple">Pense no orifício miopectíneo como a "porta" por onde saem todos os tipos de hérnia inguinal. A correção laparoscópica fecha essa porta inteira com uma tela — por isso é melhor para prevenir recidivas.</div>
+
+    <h3>Ligamentos Importantes na Cirurgia</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Ligamento</th><th>Sinônimo</th><th>Localização</th><th>Importância Cirúrgica</th></tr>
+        <tr><td><strong>Ligamento inguinal</strong></td><td>Poupart</td><td>EIAS → tubérculo púbico</td><td>Assoalho do canal; referência para incisão de Lichtenstein</td></tr>
+        <tr><td><strong>Ligamento lacunar</strong></td><td>Gimbernat</td><td>Ângulo medial do lig. inguinal → pecten do púbis</td><td>Limite medial do anel femoral; divulsão emergencial no estrangulamento femoral</td></tr>
+        <tr><td><strong>Ligamento pectíneo</strong></td><td>Cooper</td><td>Pecten do ramo superior do púbis</td><td>Fixação da tela em TEP/TAPP e reparo de McVay; estrutura óssea firme</td></tr>
+        <tr><td><strong>Tendão conjunto</strong></td><td>Conjoint tendon / falx inguinalis</td><td>Fusão do oblíquo interno + transverso; insere no púbis</td><td>Reforça a parede posterior medialmente; usado na rafia de Bassini</td></tr>
+        <tr><td><strong>Trato iliopúbico</strong></td><td>Thomson</td><td>Espessamento da fáscia transversal</td><td>Referência na dissecção laparoscópica do espaço pré-peritoneal</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 3 — CLASSIFICAÇÃO ═══ -->
+<div class="section open">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">03</span>Classificação — Direta × Indireta & Nyhus</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Direta vs. Indireta — A Mais Cobrada!</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Característica</th>
+          <th style="color:var(--orange);">Hérnia Direta</th>
+          <th style="color:var(--sky);">Hérnia Indireta</th>
+        </tr>
+        <tr><td><strong>Relação com vasos epigástricos inferiores</strong></td><td>Medial (passa DENTRO do triângulo de Hesselbach)</td><td>Lateral (passa PELO orifício inguinal profundo)</td></tr>
+        <tr><td><strong>Mecanismo</strong></td><td>Fraqueza/degeneração da fáscia transversal</td><td>Canal peritoniovaginal patente (congênita) ou fraqueza do anel profundo</td></tr>
+        <tr><td><strong>Faixa etária típica</strong></td><td>Idosos, esforço crônico</td><td>Crianças e adultos jovens (indireta congênita)</td></tr>
+        <tr><td><strong>Descida para o escroto</strong></td><td>Raramente</td><td>Frequentemente (hérnia inguinoescrotal)</td></tr>
+        <tr><td><strong>Risco de encarceramento</strong></td><td>Menor (colo largo)</td><td>Maior (colo pelo anel profundo)</td></tr>
+        <tr><td><strong>Ao reduzir o saco</strong></td><td>Saco fica medial, não cobre dedo no anel</td><td>Saco recidiva lateral ao dedo no anel profundo</td></tr>
+        <tr><td><strong>Tipo mais comum</strong></td><td>Mais comum em ♂ idosos</td><td>Mais comum no geral (ambos os sexos, todas as idades)</td></tr>
+        <tr><td><strong>Bilateral</strong></td><td>Mais associada a bilateral</td><td>Mais comum unilateral direita</td></tr>
+      </table>
+    </div>
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD — MAIS COBRADO EM BANCAS RS</div>
+      <strong>Hérnia indireta = MAIS COMUM no geral.</strong> A relação com os vasos epigástricos é o dado mais cobrado. Direta = medial aos vasos = dentro do triângulo de Hesselbach. Indireta = lateral = pelo anel profundo. <span class="banca">AMRIGS 2021</span> <span class="banca">GHC 2020</span> <span class="banca">Santa Casa 2023</span>
+    </div>
+    <div class="c">
+      <div class="label c">MNEMÔNICO</div>
+      <strong>"DiRETA = DenTRo do triângulo"</strong> → D<strong>i</strong>reta passa por <strong>dentro</strong> (medialmente aos vasos epigástricos, dentro do triângulo de Hesselbach)<br>
+      <strong>"InDIRETA = INDIRETO (vai pelo canal)"</strong> → vai pelo orifício profundo, lateral aos vasos
+    </div>
+
+    <h3>Classificação de Nyhus</h3>
+    <div class="o">
+      <div class="label o">CLASSIFICAÇÃO MAIS USADA NAS PROVAS RS</div>
+      <div class="nyhus-grid">
+        <span class="ng-type">Tipo I</span>
+        <span><strong>Indireta</strong> — anel inguinal profundo normal, saco herniário pequeno (congênita, lactente)</span>
+        <span style="font-size:12px;color:var(--text-dim);">Reparo do saco sem reforço do assoalho</span>
+
+        <span class="ng-type">Tipo II</span>
+        <span><strong>Indireta</strong> — anel profundo <em>dilatado</em>, parede posterior íntegra, saco não desce ao escroto</span>
+        <span style="font-size:12px;color:var(--text-dim);">Reparo do anel + reforço mínimo</span>
+
+        <span class="ng-type">Tipo IIIa</span>
+        <span><strong>Direta</strong> — qualquer tamanho, fraqueza da fáscia transversal</span>
+        <span style="font-size:12px;color:var(--text-dim);">Tela (Lichtenstein) ou rafia com reforço</span>
+
+        <span class="ng-type">Tipo IIIb</span>
+        <span><strong>Indireta grande</strong> — anel profundo muito dilatado, parede posterior comprometida (inguinoescrotal, pantalona)</span>
+        <span style="font-size:12px;color:var(--text-dim);">Tela obrigatória</span>
+
+        <span class="ng-type">Tipo IIIc</span>
+        <span><strong>Femoral</strong></span>
+        <span style="font-size:12px;color:var(--text-dim);">Reparo do anel femoral</span>
+
+        <span class="ng-type">Tipo IV</span>
+        <span><strong>Recorrente</strong> (todos os tipos)</span>
+        <span style="font-size:12px;color:var(--text-dim);">Preferência por abordagem laparoscópica (TEP/TAPP)</span>
+      </div>
+    </div>
+
+    <h3>Classificação EHS (European Hernia Society) — 2023</h3>
+    <div class="s">
+      <div class="label s">CLASSIFICAÇÃO ATUAL — BASEADA EM 3 DIMENSÕES</div>
+      <strong>Lateral (L) / Medial (M) / Femoral (F)</strong> + tamanho do defeito (1 = &lt;1,5cm · 2 = 1,5–3cm · 3 = &gt;3cm) + primária ou recorrente (P/R).<br>
+      <div style="margin-top:.5rem;font-size:12px;">Exemplo: <code style="background:var(--bg3);padding:.1rem .4rem;border-radius:4px;">L2 P</code> = indireta, defeito médio (1,5–3cm), primária. Utilizada principalmente em pesquisa e centros de referência.
+      </div>
+    </div>
+
+    <h3>Hérnia Pantalona (en Pantalon)</h3>
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD HCPA / PUC-RS</div>
+      Coexistência de hérnia direta + indireta no mesmo lado, com o cordão espermático passando entre os dois sacos (como "dois bolsos de uma calça"). Identificação intraoperatória obrigatória. Acomete mais idosos com fraqueza global da parede inguinal. <span class="banca">HCPA 2021</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 4 — TRATAMENTO ═══ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">04</span>Tratamento — Indicações & Escolha da Técnica</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Indicações Cirúrgicas</h3>
+    <div class="o">
+      <div class="label o">INDICAÇÕES PARA CIRURGIA</div>
+      <div class="twoCol">
+        <div>
+          <strong>Absolutas:</strong>
+          <ul>
+            <li>Encarceramento irredutível</li>
+            <li>Estrangulamento (emergência!)</li>
+            <li>Hérnia femoral (mesmo assintomática — alto risco de complicação)</li>
+            <li>Hérnia inguinal em crianças (risco de encarceramento + gonadal)</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Relativas / Discutíveis:</strong>
+          <ul>
+            <li>Hérnia inguinal sintomática no adulto (dor, limitação)</li>
+            <li>Hérnia assintomática: <em>watchful waiting</em> é opção segura em homens idosos de alto risco cirúrgico (taxa de encarceramento: 0,3%/ano)</li>
+            <li>Hérnia inguinal na mulher: sempre operar (diagnóstico diferencial com femoral)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="p">
+      <div class="label p">⭐ WATCHFUL WAITING — HIGH-YIELD HCPA 2023</div>
+      Hérnia inguinal <strong>assintomática ou minimamente sintomática</strong> em homem adulto: o <em>watchful waiting</em> é segura — apenas 0,3%/ano de risco de encarceramento/estrangulamento. No entanto, 70–80% dos pacientes em WW acabam operando em 5 anos por progressão dos sintomas. A cirurgia precoce de hérnias assintomáticas não reduz morbidade total. <span class="banca">HCPA 2023</span>
+    </div>
+
+    <h3>Escolha da Técnica</h3>
+    <div class="tech-grid">
+      <div class="tech-card licht">
+        <div class="tech-badge">Padrão Ouro — Aberta</div>
+        <div class="tech-card-title">Lichtenstein (Tension-Free)</div>
+        <ul>
+          <li>Tela de polipropileno fixada ao ligamento inguinal + oblíquo interno</li>
+          <li>Anestesia local possível (ambulatorial)</li>
+          <li>Recidiva: &lt;1%</li>
+          <li>Indicações: qualquer hérnia inguinal primária</li>
+          <li>Vantagem em pacientes de alto risco cirúrgico (anestesia local)</li>
+        </ul>
+      </div>
+      <div class="tech-card tep">
+        <div class="tech-badge">Laparoscópica</div>
+        <div class="tech-card-title">TEP — Totalmente Extraperitoneal</div>
+        <ul>
+          <li>Acesso pré-peritoneal SEM entrar na cavidade abdominal</li>
+          <li>Balão dissector cria espaço → tela cobre orifício miopectíneo</li>
+          <li>Vantagem: sem risco de lesão visceral · menor dor pós-op</li>
+          <li>Indicações: bilateral, recorrente, trabalhador ativo</li>
+          <li>Curva de aprendizado maior</li>
+        </ul>
+      </div>
+      <div class="tech-card tapp">
+        <div class="tech-badge">Laparoscópica</div>
+        <div class="tech-card-title">TAPP — Transabdominal Pré-peritoneal</div>
+        <ul>
+          <li>Entra na cavidade → retalho peritoneal → disseca espaço pré-peritoneal → tela → fecha peritônio</li>
+          <li>Melhor visualização da anatomia (vantagem em recorrentes após aberta)</li>
+          <li>Maior risco de lesão visceral que TEP</li>
+          <li>Indicações: bilateral, recorrente após Lichtenstein, pantalona</li>
+        </ul>
+      </div>
+      <div class="tech-card bass">
+        <div class="tech-badge">Histórica — Sutura</div>
+        <div class="tech-card-title">Bassini / Shouldice / McVay</div>
+        <ul>
+          <li><strong>Bassini:</strong> rafia do tendão conjunto ao ligamento inguinal</li>
+          <li><strong>Shouldice:</strong> rafia em 4 camadas da fáscia transversal — menor recidiva entre as técnicas de sutura (~1%)</li>
+          <li><strong>McVay (Cooper):</strong> repara até o ligamento de Cooper → indicada para hérnia femoral pela aberta</li>
+          <li>Recidiva maior que Lichtenstein → uso limitado atualmente</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Laparoscopia vs. Lichtenstein</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Parâmetro</th><th style="color:var(--sky);">Laparo (TEP/TAPP)</th><th style="color:var(--orange);">Lichtenstein</th></tr>
+        <tr><td>Dor pós-op aguda</td><td>↓↓ Menor</td><td>↑ Maior</td></tr>
+        <tr><td>Retorno às atividades</td><td>5–7 dias</td><td>10–14 dias</td></tr>
+        <tr><td>Dor crônica inguinal</td><td>↓ Menor (menos lesão de nervos)</td><td>↑ Maior (n. ilioinguinal)</td></tr>
+        <tr><td>Recidiva</td><td>Similar (~1%) após curva de aprendizado</td><td>&lt;1% (menor antes da curva)</td></tr>
+        <tr><td>Custo</td><td>↑↑ Maior</td><td>↓ Menor</td></tr>
+        <tr><td>Hérnia bilateral</td><td><strong>Preferencial</strong> — um acesso para ambos os lados</td><td>2 incisões</td></tr>
+        <tr><td>Hérnia recorrente</td><td><strong>Preferencial</strong> — aborda plano virgem</td><td>Dificuldade por aderências</td></tr>
+        <tr><td>Anestesia local</td><td>Não (AG ou peridural)</td><td>Sim — vantagem em alto risco</td></tr>
+        <tr><td>Curva de aprendizado</td><td>Longa (TEP &gt; TAPP)</td><td>Curta</td></tr>
+        <tr><td>Gestante</td><td>Evitar (TEP difícil); Lichtenstein se necessário</td><td>Preferencial</td></tr>
+      </table>
+    </div>
+    <div class="p">
+      <div class="label p">⭐ INDICAÇÕES DA LAPARO — MAIS COBRADAS</div>
+      <strong>Bilateral</strong> (uma cirurgia, dois lados) · <strong>Recorrente</strong> após Lichtenstein (plano virgem pelo laparoscópio) · <strong>Trabalhador ativo</strong> (retorno rápido) · <strong>Mulher com hérnia inguinal</strong> (excluir femoral). <span class="banca">HCPA 2022</span> <span class="banca">PUC-RS 2021</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 5 — LICHTENSTEIN ═══ -->
+<div class="section open">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">05</span>Técnica de Lichtenstein — Passo a Passo</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <div class="p">
+      <div class="label p">⭐ SEQUÊNCIA MAIS COBRADA — HCPA / AMRIGS / SANTA CASA</div>
+      <strong>INCIDE → ABRE → IDENTIFICA CORDÃO → DISSECA SACO → REDUZ → FIXA TELA → FECHA</strong>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Anestesia & Posição</div>
+          Decúbito dorsal. Anestesia local (lidocaína + bupivacaína) + sedação, peridural ou geral. Degermação: baixo ventre, região inguinal, escroto ipsilateral. Cateter vesical não obrigatório.
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Incisão Inguinal</div>
+          Incisão oblíqua ou transversa de ~6–8cm, paralela e 2cm acima do ligamento inguinal, do tubérculo púbico até a EIAS. Diérese até a aponeurose do oblíquo externo.
+          <div class="simple">Cortar na virilha paralelo ao "vinco" natural da dobra inguinal.</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Abertura da Aponeurose do Oblíquo Externo</div>
+          Incisão na aponeurose do m. oblíquo externo, paralela às suas fibras, abrindo o canal inguinal. Identificar e <strong>preservar o nervo ilioinguinal</strong> (corre na face anterior do cordão). Rebater as bordas da aponeurose.
+          <div class="o" style="margin-top:.4rem;">
+            <div class="label o">PONTO CRÍTICO</div>
+            O n. ilioinguinal está logo sob a aponeurose. Identificá-lo imediatamente ao abrir → deslocá-lo lateralmente para não lesar.
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Dissecção & Mobilização do Cordão Espermático</div>
+          Dissecar o cordão da fáscia transversal e do assoalho. Passar fita de Penrose (ou dedo) ao redor do cordão para manipulação. Identificar e preservar: ducto deferente, vasos testiculares, nervo genitofemoral (ramo genital).
+          <div class="simple">Colocar uma fita ao redor do "tubo" do cordão para controlar sem apertar demais.</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Dissecção & Tratamento do Saco Herniário</div>
+          <div class="twoCol">
+            <div>
+              <strong>Hérnia Indireta:</strong> saco está dentro do cordão (anteromedial). Separar do cordão com dissecção romba. Se saco pequeno: torcer e ligar em alto (Vicryl 2-0 — ligadura alta). Se saco grande / inguinoescrotal: transeccionar e fechar o colo proximalmente, deixar o fundo in situ para evitar hematoma escrotal.
+            </div>
+            <div>
+              <strong>Hérnia Direta:</strong> saco medial aos vasos epigástricos. Reduzir e invaginar (não é necessário ligar o saco — fáscia transversal é reforçada pela tela). Se saco grande: suturar a fáscia transversal com pontos simples (Vicryl 0) antes de colocar a tela.
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-title">Preparação & Fixação da Tela de Polipropileno</div>
+          Tela de polipropileno (Prolene™) 7×15cm. Fazer fenda lateral para o cordão (janela para o cordão). Fixação com Prolene 2-0 contínuo ou pontos separados:
+          <ul style="margin-top:.4rem;">
+            <li>Borda medial inferior: sutura no tubérculo púbico + ligamento inguinal (contínuo)</li>
+            <li>Borda superior: 2–3 pontos separados no m. oblíquo interno (não muitos — risco de n. iliohipogástrico)</li>
+            <li>As duas caudas da fenda lateral são unidas com 1 ponto sobre o cordão (recria o anel inguinal profundo)</li>
+            <li>Sobra de tela lateral: dobrar sob o oblíquo externo</li>
+          </ul>
+          <div class="o" style="margin-top:.4rem;">O novo anel profundo deve permitir a passagem de 1 dedo além do cordão (não estenosar).</div>
+          <div class="simple">A tela é como um "patch" sobre o ponto fraco — sem tensão, só cobrindo o buraco.</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <div class="step-title">Hemostasia & Fechamento em Planos</div>
+          Revisar hemostasia meticulosa. Fechar a aponeurose do oblíquo externo sobre o cordão (Vicryl 2-0 contínuo). Subcutâneo: Monocryl 3-0. Pele: Monocryl 4-0 intradérmico ou grampos.
+        </div>
+      </li>
+    </ol>
+
+    <div class="c">
+      <div class="label c">MNEMÔNICO DO LICHTENSTEIN</div>
+      <strong>I–A–C–S–T–F</strong> → <strong>I</strong>ncide · <strong>A</strong>bre oblíquo externo · <strong>C</strong>ordão mobilizado · <strong>S</strong>aco tratado · <strong>T</strong>ela fixada sem tensão · <strong>F</strong>echa em planos
+    </div>
+
+    <h3>Manejo do Estrangulamento</h3>
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD URGÊNCIA — GHC / AMRIGS</div>
+      <ul class="p-list">
+        <li>Ampliar a incisão e o anel de constrição (<strong>lateral</strong> no anel inguinal profundo; <strong>medial</strong> no anel femoral via lig. lacunar de Gimbernat)</li>
+        <li>Avaliar viabilidade do conteúdo: cor rósea, peristaltismo presente, sangramento após incisão → viável → reduzir</li>
+        <li>Intestino não viável → ressecção + anastomose primária (ou ostomia)</li>
+        <li><strong>Tela não colocada</strong> em campo contaminado (perfuração, necrose) — rafia de Bassini ou McVay</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 6 — TEP & TAPP ═══ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">06</span>Técnicas Laparoscópicas — TEP & TAPP</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>TEP — Totalmente Extraperitoneal</h3>
+    <div class="s">
+      <div class="label s">TÉCNICA PREFERENCIAL LAPAROSCÓPICA</div>
+      Acessa o espaço pré-peritoneal <strong>sem entrar na cavidade abdominal</strong> → menor risco de lesão visceral.
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Acesso & Criação do Espaço Pré-peritoneal</div>
+          Incisão periumbilical. Abertura da bainha do reto, afastar o músculo lateralmente. Introduzir balão dissector (ou dedo) no espaço pré-peritoneal → insuflação com CO₂ até 12mmHg criando cavidade de trabalho.
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Introdução dos Trocateres</div>
+          T1: 10mm periumbilical (câmera 30°). T2: 5mm linha média, entre umbigo e púbis. T3: 5mm suprapúbico. Todos <strong>extraperitoneais</strong>.
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Dissecção do Espaço Pré-peritoneal</div>
+          Identificar referências: sínfise púbica, ligamento de Cooper, vasos epigástricos, vasos ilíacos externos, cordão espermático. Triângulo de perigo: vasos ilíacos externos — jamais dissecar lateral e inferior ao cordão sem identificação cuidadosa. Dissecar o saco herniário e reduzir o conteúdo.
+          <div class="p" style="margin-top:.4rem;">
+            <div class="label p">⭐ TRIÂNGULO DA DOR e TRIÂNGULO DA MORTE</div>
+            <strong>Triângulo da Morte</strong> (medial): ducto deferente + vasos testiculares = vasos ilíacos externos — não fixar tela aqui!<br>
+            <strong>Triângulo da Dor</strong> (lateral): nervos (genitofemoral + cutâneo lat. da coxa) — não fixar tela lateralmente!<br>
+            Fixação da tela apenas na zona segura: Cooper + trato iliopúbico + músculo reto. <span class="banca">HCPA</span> <span class="banca">PUC-RS</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Posicionamento & Fixação da Tela</div>
+          Tela de polipropileno ou composta (15×10cm) — cobre todo o orifício miopectíneo. Fixação com tackers, cola de fibrina ou suturas (depende do centro). Fixar no ligamento de Cooper + trato iliopúbico acima. Evitar triângulo da dor e da morte!
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Desinsuflar & Fechar</div>
+          Desinsuflar sob visão (confirmar que tela está flat, sem dobras). O peritônio se apõe espontaneamente sobre a tela. Fechar aponeurose anterior do reto no ponto umbilical (Vicryl 0). Pele: Monocryl 4-0.
+        </div>
+      </li>
+    </ol>
+
+    <h3>TAPP — Transabdominal Pré-peritoneal</h3>
+    <div class="o">
+      <div class="label o">PASSOS RESUMIDOS</div>
+      <ol style="list-style:decimal;padding-left:1.2rem;font-size:13px;">
+        <li>Pneumoperitônio padrão (12–15mmHg) · 3 trocateres (umbilical 10mm + 2× 5mm laterais)</li>
+        <li>Incisão do peritônio parietal 3–4cm acima da hérnia (paralelo ao ligamento inguinal)</li>
+        <li>Dissecar retalho peritoneal inferiormente, criando espaço pré-peritoneal</li>
+        <li>Identificar estruturas: Cooper, vasos epigástricos, cordão, vasos ilíacos</li>
+        <li>Reduzir o saco herniário</li>
+        <li>Posicionar e fixar tela cobrindo todo o orifício miopectíneo</li>
+        <li>Fechar o peritônio com sutura ou tackers (cobrir tela completamente — evitar aderências de alças)</li>
+      </ol>
+      <div style="margin-top:.6rem;">
+        <strong>Vantagem sobre TEP:</strong> melhor visibilização da anatomia, útil em recorrentes após aberta ou hérnia encarcerada.<br>
+        <strong>Desvantagem:</strong> maior risco de lesão visceral intraperitoneal; obrigatório fechar o peritônio.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 7 — INSTRUMENTAÇÃO ═══ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">07</span>Instrumentação — Mão Direita vs. Esquerda</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Lichtenstein — Instrumentação por Momento</h3>
+    <div class="o" style="margin-bottom:1rem;">
+      <div class="label o">REGRA GERAL</div>
+      Cirurgião à direita do paciente (lado da hérnia). Mão D = instrumento ativo. Mão E = exposição/tração.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Momento</th>
+          <th style="color:var(--cyan);">🫲 Mão Esq.</th>
+          <th style="color:var(--orange);">🫱 Mão Dir.</th>
+        </tr>
+        <tr><td>Incisão de pele</td><td>Afasta pele com compressas</td><td>Bisturi lâmina 15 (incisão) → tesoura Mayo (dissecção subcutâneo)</td></tr>
+        <tr><td>Abertura do oblíquo externo</td><td>Pinça de Allis — levanta aponeurose</td><td>Tesoura Metzenbaum — incide fibras</td></tr>
+        <tr><td>Mobilização do cordão</td><td>Pinça de Babcock — sustenta cordão</td><td>Dissecção romba com dedo / tesoura Metzenbaum</td></tr>
+        <tr><td>Dissecção do saco (indireta)</td><td>Pinça de Allis — traciona saco</td><td>Tesoura Metzenbaum / bisturi elétrico</td></tr>
+        <tr><td>Ligadura do saco</td><td>Pinça Kelly — oclude o colo</td><td>Porta-agulha + Vicryl 2-0 — ligadura em transfixação</td></tr>
+        <tr><td>Posicionamento da tela</td><td>Suporta tela e cordão</td><td>Alinha a tela sobre o assoalho</td></tr>
+        <tr><td>Fixação da tela</td><td>Afasta estruturas / retração</td><td>Porta-agulha + Prolene 2-0 — sutura contínua / pontos</td></tr>
+        <tr><td>Fechamento aponeurose</td><td>Pinça de Allis — aproxima bordas</td><td>Porta-agulha + Vicryl 2-0 contínuo</td></tr>
+        <tr><td>Fechamento pele</td><td>Pinça de Adson — estabiliza bordo</td><td>Porta-agulha + Monocryl 4-0 intradérmico</td></tr>
+      </table>
+    </div>
+
+    <div class="hands-grid">
+      <div class="hand-card hand-left">
+        <div class="hand-title">🫲 Instrumentos de Suporte (Mão Esq.)</div>
+        <div class="hand-item"><strong>Pinça de Allis</strong> — apreensão de aponeurose e saco herniário</div>
+        <div class="hand-item"><strong>Pinça de Babcock</strong> — suporte atraumático do cordão</div>
+        <div class="hand-item"><strong>Pinça de Kelly</strong> — hemostasia e oclusão do colo do saco</div>
+        <div class="hand-item"><strong>Afastador de Richardson / Farabeuf</strong> — exposição do campo</div>
+        <div class="hand-item"><strong>Pinça de Kocher</strong> — tração de estruturas firmes</div>
+      </div>
+      <div class="hand-card hand-right">
+        <div class="hand-title">🫱 Instrumentos Ativos (Mão Dir.)</div>
+        <div class="hand-item"><strong>Bisturi lâmina 15 / 23</strong> — incisão de pele</div>
+        <div class="hand-item"><strong>Tesoura de Metzenbaum</strong> — dissecção romba e incisão de tecidos delicados</div>
+        <div class="hand-item"><strong>Bisturi elétrico monopolar</strong> — hemostasia e dissecção</div>
+        <div class="hand-item"><strong>Porta-agulha de Mayo-Hegar</strong> — fixação da tela e fechamento</div>
+        <div class="hand-item"><strong>Pinça de dissecção com dentes (Adson / Bonney)</strong> — manuseio de bordas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 8 — FIOS & TELAS ═══ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">08</span>Tabela de Fios, Telas & Fixadores</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Estrutura / Uso</th><th>Fio</th><th>Calibre</th><th>Agulha</th><th>Técnica</th>
+        </tr>
+        <tr>
+          <td><strong>Ligadura alta do saco (indireta)</strong></td>
+          <td>Vicryl (polyglactin) ou PDS</td><td>2-0</td><td>MH</td>
+          <td>Transfixação ou ligadura simples em nó cirúrgico</td>
+        </tr>
+        <tr>
+          <td><strong>Redução/invaginação saco (direta)</strong></td>
+          <td>Vicryl</td><td>0</td><td>MH</td>
+          <td>Pontos simples na fáscia transversal</td>
+        </tr>
+        <tr>
+          <td><strong>Fixação da tela — borda inferior (ao lig. inguinal)</strong></td>
+          <td>Prolene (polipropileno) — NÃO absorvível</td><td>2-0</td><td>MH / ½ círculo</td>
+          <td>Sutura contínua ancorada no tubérculo púbico</td>
+        </tr>
+        <tr>
+          <td><strong>Fixação da tela — borda superior (ao oblíquo interno)</strong></td>
+          <td>Prolene 2-0 ou Vicryl 0</td><td>2-0 / 0</td><td>MH</td>
+          <td>Pontos separados (2–3 pontos); evitar muitos pontos superiores</td>
+        </tr>
+        <tr>
+          <td>União das caudas da fenda (recria anel profundo)</td>
+          <td>Prolene 2-0</td><td>2-0</td><td>MH</td>
+          <td>1 ponto simples sobre o cordão</td>
+        </tr>
+        <tr>
+          <td><strong>Fechamento da aponeurose do oblíquo externo</strong></td>
+          <td>Vicryl 2-0</td><td>2-0</td><td>MH</td>
+          <td>Chuleio contínuo simples</td>
+        </tr>
+        <tr>
+          <td>Subcutâneo</td>
+          <td>Monocryl 3-0 (poliglecaprone)</td><td>3-0</td><td>FS-2</td>
+          <td>Pontos simples absorvíveis (aproxima Scarpa)</td>
+        </tr>
+        <tr>
+          <td><strong>Pele</strong></td>
+          <td>Monocryl 4-0</td><td>4-0</td><td>PS-2</td>
+          <td>Chuleio intradérmico subcuticular</td>
+        </tr>
+        <tr>
+          <td>Bassini / Shouldice (rafia)</td>
+          <td>Prolene 2-0 (Shouldice: 4 camadas contínuas)</td><td>2-0</td><td>MH</td>
+          <td>Sutura contínua ou pontos separados tendão conjunto → lig. inguinal</td>
+        </tr>
+        <tr>
+          <td>Peritônio (TAPP)</td>
+          <td>Vicryl 2-0 ou tackers absorvíveis</td><td>2-0</td><td>MH laparosc.</td>
+          <td>Chuleio contínuo intracorpóreo ou tackers</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Tipos de Tela</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tipo de Tela</th><th>Material</th><th>Indicação</th><th>Vantagem</th></tr>
+        <tr><td><strong>Polipropileno (Prolene)</strong></td><td>Monofilamento não absorvível</td><td>Lichtenstein — padrão ouro</td><td>Baixo custo · integração tecidual forte · durável</td></tr>
+        <tr><td><strong>Composta (Dual Mesh)</strong></td><td>Polipropileno + ePTFE ou absorvível</td><td>TEP / TAPP (face peritoneal)</td><td>Evita aderências de alças à face intraperitoneal</td></tr>
+        <tr><td><strong>Biológica</strong></td><td>Colágeno acelular (porco ou humano)</td><td>Campo contaminado / infectado</td><td>Resistente à infecção (custo muito alto)</td></tr>
+        <tr><td><strong>Tela leve (lightweight)</strong></td><td>Polipropileno de baixa gramatura</td><td>Lichtenstein / laparo</td><td>Menor sensação de corpo estranho · menor dor crônica</td></tr>
+        <tr><td><strong>Autofixante (Progrip / Symbotex)</strong></td><td>Polipropileno + microgarras ou cola</td><td>TEP / TAPP — fixação sem tackers</td><td>Evita lesão nervosa por tackers</td></tr>
+      </table>
+    </div>
+
+    <div class="p">
+      <div class="label p">⭐ HIGH-YIELD — FIOS QUE CAEM NA PROVA</div>
+      <ul class="p-list">
+        <li>Fixação da tela ao ligamento inguinal: <strong>Prolene 2-0</strong> (não absorvível — a tela precisa de fixação permanente)</li>
+        <li>Fechamento da aponeurose: <strong>Vicryl 2-0</strong> (absorvível)</li>
+        <li>Pele: <strong>Monocryl 4-0 intradérmico</strong> — estética + não requer retirada <span class="banca">AMRIGS</span></li>
+        <li>Campo contaminado (estrangulamento com necrose): <strong>NÃO usar tela sintética → Bassini com Prolene</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 9 — COMPLICAÇÕES ═══ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">09</span>Complicações</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <div class="comp-grid">
+      <div class="comp-card intra">
+        <div class="comp-type">⚡ Intraoperatório</div>
+        <div class="comp-header">Lesão Vascular</div>
+        Vasos epigástricos inferiores (trocar lateral no TEP), vasos ilíacos externos (dissecção laparoscópica excessiva). Vasos espermáticos (cuidado na dissecção do saco). Manejo: clip, sutura, conversão.
+      </div>
+      <div class="comp-card intra">
+        <div class="comp-type">⚡ Intraoperatório</div>
+        <div class="comp-header">Lesão do Ducto Deferente</div>
+        Identificação e dissecção inadequada. Consequência: infertilidade ipsilateral. Reconhecimento: sutura microcirúrgica (vasovasostomia). Taxa: 0,1–0,3%.
+      </div>
+      <div class="comp-card intra">
+        <div class="comp-type">⚡ Intraoperatório</div>
+        <div class="comp-header">Lesão de Nervo</div>
+        N. ilioinguinal (mais comum — Lichtenstein), iliohipogástrico ou genitofemoral. Parestesia / hipoestesia intraop → identificar e preservar sempre. Taxa: 1–3%.
+      </div>
+      <div class="comp-card intra">
+        <div class="comp-type">⚡ Intraoperatório</div>
+        <div class="comp-header">Lesão Vesical (TEP)</div>
+        Dissecção excessiva medial no espaço de Retzius. Mais comum em pacientes com cirurgia pélvica prévia. Reconhecimento e sutura primária.
+      </div>
+      <div class="comp-card precoce">
+        <div class="comp-type">⏰ Pós-op Precoce</div>
+        <div class="comp-header">Seroma</div>
+        Coleção de linfa/seroma no espaço morto. <span class="highlight">Complicação mais comum</span> após reparo com tela (até 12%). Maioria resolve espontaneamente. Aspiração se sintomático e grande.
+      </div>
+      <div class="comp-card precoce">
+        <div class="comp-type">⏰ Pós-op Precoce</div>
+        <div class="comp-header">Hematoma</div>
+        Hemostasia insuficiente ou anticoagulação. Escrotal ou inguinal. Maioria: conservador. Se expansivo: reexploração cirúrgica.
+      </div>
+      <div class="comp-card precoce">
+        <div class="comp-type">⏰ Pós-op Precoce</div>
+        <div class="comp-header">Orquite Isquêmica</div>
+        Lesão dos vasos espermáticos → congestão venosa + isquemia testicular. Apresentação: dor + edema testicular 2–5 dias pós-op. Evolução: atrofia testicular em semanas. Taxa: 0,5–1% (maior nas inguinoescrotais volumosas).
+      </div>
+      <div class="comp-card precoce">
+        <div class="comp-type">⏰ Pós-op Precoce</div>
+        <div class="comp-header">ISC / Infecção de Tela</div>
+        ISC: 1–3%. Infecção de tela: rara (0,1%) — pode exigir remoção parcial ou total. Profilaxia: ATB na indução (Cefazolina 1–2g) em imunossuprimidos, DM, obesos ou tempo cirúrgico longo.
+      </div>
+      <div class="comp-card tardia">
+        <div class="comp-type">🕐 Tardias</div>
+        <div class="comp-header">Recidiva</div>
+        Lichtenstein: &lt;1% · Laparo (após curva): ~1% · Bassini: 5–15%. Causas: tensão excessiva, infecção de tela, técnica inadequada, tabagismo. Recidiva após Lichtenstein → preferência por TEP/TAPP.
+      </div>
+      <div class="comp-card tardia">
+        <div class="comp-type">🕐 Tardias</div>
+        <div class="comp-header">Dor Crônica Inguinal</div>
+        <span class="highlight">Complicação tardia mais importante.</span> Dor &gt;3 meses pós-op. Neuropática (lesão nervosa) ou por compressão de tela. Incidência: 10–12% (Lichtenstein) vs. 5–6% (laparo). Tratamento: bloqueio nervoso, neurectomia, remoção parcial da tela.
+      </div>
+      <div class="comp-card tardia">
+        <div class="comp-type">🕐 Tardias</div>
+        <div class="comp-header">Atrofia Testicular</div>
+        Sequela da orquite isquêmica. Irrecuperável. Prevenção: dissecar saco inguinoescrotal proximalmente (não dissectar o fundo in toto).
+      </div>
+      <div class="comp-card tardia">
+        <div class="comp-type">🕐 Tardias</div>
+        <div class="comp-header">Migração / Contração de Tela</div>
+        Tela de polipropileno pode contrair até 30% com o tempo → obstrução do cordão, dor, recidiva. Evitar com fixação adequada e sobreposição correta.
+      </div>
+    </div>
+
+    <div class="p" style="margin-top:1rem;">
+      <div class="label p">⭐ COMPLICAÇÕES MAIS COBRADAS NAS PROVAS</div>
+      <ul class="p-list">
+        <li><strong>Mais comum pós-op precoce:</strong> Seroma (até 12% — especialmente em inguinoescrotais)</li>
+        <li><strong>Mais importante tardia:</strong> Dor crônica inguinal (mais comum na Lichtenstein que na laparo)</li>
+        <li><strong>Mais grave:</strong> Orquite isquêmica → atrofia testicular</li>
+        <li><strong>Campo contaminado:</strong> NÃO usar tela sintética → Bassini com Prolene</li>
+      </ul>
+      <span class="banca">HCPA 2022</span> <span class="banca">AMRIGS 2021</span> <span class="banca">GHC 2023</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEÇÃO 10 — MNEMÔNICOS & PROVAS ═══ -->
+<div class="section open">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><span class="section-num">10</span>Mnemônicos & Temas de Prova RS</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+
+    <div class="mnem-grid">
+      <div class="mnem-card">
+        <div class="mnem-word">MIVE</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Limites do Triângulo de Hesselbach</div>
+        <div class="mnem-line"><span class="mnem-letter">M</span>edial = músculo Reto abdominal</div>
+        <div class="mnem-line"><span class="mnem-letter">I</span>nferior = ligamento Inguinal</div>
+        <div class="mnem-line"><span class="mnem-letter">V</span>asos epigástricos inferiores (lateral)</div>
+        <div class="mnem-line"><span class="mnem-letter">E</span>spaço = ponto fraco da hérnia direta</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Direta = passa DENTRO · Indireta = pelo anel profundo (FORA)</div>
+      </div>
+
+      <div class="mnem-card">
+        <div class="mnem-word">DiRETA = DENTRO</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Direta vs. Indireta — Relação com vasos epigástricos</div>
+        <div class="mnem-line"><span class="mnem-letter">Di</span>reta passa <strong>medial</strong> (dentro do triângulo)</div>
+        <div class="mnem-line"><span class="mnem-letter">In</span>direta passa <strong>lateral</strong> (pelo anel profundo)</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Indireta = MAIS COMUM em todas as idades. Direta = idosos + esforço crônico.</div>
+      </div>
+
+      <div class="mnem-card">
+        <div class="mnem-word">I–A–C–S–T–F</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Passos do Lichtenstein</div>
+        <div class="mnem-line"><span class="mnem-letter">I</span>ncide (inguinal)</div>
+        <div class="mnem-line"><span class="mnem-letter">A</span>bre oblíquo externo</div>
+        <div class="mnem-line"><span class="mnem-letter">C</span>ordão mobilizado + n. ilioinguinal preservado</div>
+        <div class="mnem-line"><span class="mnem-letter">S</span>aco herniário tratado (liga/invagina)</div>
+        <div class="mnem-line"><span class="mnem-letter">T</span>ela fixada sem tensão (Prolene 2-0)</div>
+        <div class="mnem-line"><span class="mnem-letter">F</span>echa em planos (aponeurose → Scarpa → pele)</div>
+      </div>
+
+      <div class="mnem-card">
+        <div class="mnem-word">DOR + MORTE</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Triângulos perigosos no TEP/TAPP</div>
+        <div class="mnem-line"><span class="mnem-letter">DOR</span> = Triângulo da Dor (lateral)</div>
+        <div class="mnem-line" style="font-size:12px;padding-left:.5rem;color:var(--text-dim);">Nervos genitofemoral + cutâneo lat. → não fixar tela aqui!</div>
+        <div class="mnem-line"><span class="mnem-letter">MORTE</span> = Triângulo da Morte (medial)</div>
+        <div class="mnem-line" style="font-size:12px;padding-left:.5rem;color:var(--text-dim);">Vasos ilíacos externos → jamais fixar tela aqui!</div>
+      </div>
+
+      <div class="mnem-card">
+        <div class="mnem-word">CANAL (limites)</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Paredes do Canal Inguinal</div>
+        <div class="mnem-line"><span class="mnem-letter">A</span>nterior = Aponeurose oblíquo externo</div>
+        <div class="mnem-line"><span class="mnem-letter">P</span>osterior = fáscia transversal + tendão conjunto</div>
+        <div class="mnem-line"><span class="mnem-letter">T</span>eto = oblíquo interno + transverso</div>
+        <div class="mnem-line"><span class="mnem-letter">A</span>ssoalho = lig. inguinal (+ lacunar medial)</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Comprimento: ~4cm · Paralelo ao lig. inguinal</div>
+      </div>
+
+      <div class="mnem-card">
+        <div class="mnem-word">SEROMA &gt; DOR</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.5rem;">Complicações mais frequentes</div>
+        <div class="mnem-line"><span class="mnem-letter">SEROMA</span> = mais comum pós-op precoce (até 12%)</div>
+        <div class="mnem-line"><span class="mnem-letter">DOR</span> crônica = mais comum tardia (10–12% Lichtenstein)</div>
+        <div class="mnem-line"><span class="mnem-letter">DOR</span> crônica laparo: menor (5–6%)</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Orquite isquêmica = mais grave · Recidiva = mais cobrada</div>
+      </div>
+    </div>
+
+    <h3>Temas de Prova por Banca</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Banca</th><th>Temas mais cobrados</th><th>Padrão de questão</th></tr>
+        <tr>
+          <td><span class="banca" style="font-size:13px;">HCPA</span></td>
+          <td>
+            <ul class="p-list">
+              <li>Triângulo de Hesselbach (limites)</li>
+              <li>Direta vs. Indireta — relação com vasos epigástricos</li>
+              <li>Indicações de TEP vs. TAPP vs. Lichtenstein</li>
+              <li>Dor crônica: laparo menor que Lichtenstein</li>
+              <li>Watchful waiting — evidências</li>
+              <li>Triângulos da dor e da morte (TEP)</li>
+            </ul>
+          </td>
+          <td>Caso clínico longo com raciocínio anatômico. Evidência científica.</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:13px;">AMRIGS</span></td>
+          <td>
+            <ul class="p-list">
+              <li>Hérnia mais comum (indireta)</li>
+              <li>Nyhus — classificação</li>
+              <li>Lichtenstein — fio de fixação (Prolene) e técnica</li>
+              <li>Campo contaminado: não usar tela</li>
+              <li>Encarceramento vs. estrangulamento — conduta</li>
+              <li>Seroma: complicação mais frequente</li>
+            </ul>
+          </td>
+          <td>Questões diretas e objetivas. Técnica cirúrgica e conduta.</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:13px;">GHC</span></td>
+          <td>
+            <ul class="p-list">
+              <li>Estrangulamento — conduta de emergência</li>
+              <li>Hérnia femoral — maior risco de estrangulamento</li>
+              <li>Laparo bilateral — indicação</li>
+              <li>Recorrente após Lichtenstein → TEP/TAPP</li>
+              <li>Técnica de Shouldice vs. Bassini</li>
+            </ul>
+          </td>
+          <td>Questões práticas de conduta. Urgência e emergência.</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:13px;">PUC-RS</span></td>
+          <td>
+            <ul class="p-list">
+              <li>Orifício miopectíneo de Fruchaud</li>
+              <li>Ligamento de Cooper — TEP/TAPP</li>
+              <li>Classificação EHS</li>
+              <li>TEP vs. TAPP — diferenças técnicas</li>
+              <li>Nervos da região: ilioinguinal, genitofemoral</li>
+            </ul>
+          </td>
+          <td>Anatomia detalhada. Técnica avançada. Laparoscopia.</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:13px;">Santa Casa POA</span></td>
+          <td>
+            <ul class="p-list">
+              <li>Estruturas do cordão espermático</li>
+              <li>Ligamentos inguinais (Poupart, Gimbernat, Cooper)</li>
+              <li>Técnica de McVay — hérnia femoral</li>
+              <li>Orquite isquêmica — prevenção e evolução</li>
+              <li>Profilaxia ATB (indicações)</li>
+            </ul>
+          </td>
+          <td>Anatomia clínica e técnica cirúrgica. Múltipla escolha clássica.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Questões-Padrão Recorrentes</h3>
+    <div class="p">
+      <div class="label p">🎯 SIMULE ESTAS QUESTÕES</div>
+      <ol style="list-style:decimal;padding-left:1.5rem;">
+        <li style="margin-bottom:.5rem;">Qual a relação da hérnia direta e indireta com os vasos epigástricos inferiores?<br><em>→ Direta: medial (passa dentro do triângulo de Hesselbach). Indireta: lateral (pelo anel inguinal profundo).</em></li>
+        <li style="margin-bottom:.5rem;">Homem de 72 anos com hérnia inguinal direta pequena e assintomática. Conduta?<br><em>→ Watchful waiting é opção segura. Taxa de complicação: 0,3%/ano. Se sintomático → Lichtenstein.</em></li>
+        <li style="margin-bottom:.5rem;">Qual técnica cirúrgica escolher para hérnia inguinal bilateral primária?<br><em>→ Laparoscópica (TEP ou TAPP) — um acesso para corrigir ambos os lados simultaneamente.</em></li>
+        <li style="margin-bottom:.5rem;">Hérnia inguinal recorrente após Lichtenstein prévio. Melhor abordagem?<br><em>→ TEP ou TAPP — acessa plano virgem (pré-peritoneal) sem aderências da cirurgia anterior.</em></li>
+        <li style="margin-bottom:.5rem;">No estrangulamento com necrose intestinal, pode-se usar tela de polipropileno?<br><em>→ NÃO — campo contaminado. Usar rafia de Bassini ou McVay com fio não absorvível (Prolene). Tela biológica é alternativa em casos selecionados.</em></li>
+        <li style="margin-bottom:.5rem;">Qual nervo é mais frequentemente lesado na Lichtenstein e qual é a consequência?<br><em>→ Nervo ilioinguinal (L1). Consequência: hipoestesia do escroto/grandes lábios + dor crônica neuropática inguinal.</em></li>
+        <li style="margin-bottom:.5rem;">Qual hérnia inguinofemoral tem maior risco de estrangulamento?<br><em>→ Hérnia femoral (40–60%). Orifício rígido e pequeno. Indicação cirúrgica mesmo assintomática.</em></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- REFERÊNCIAS -->
+<div class="refs">
+  <strong>📚 Referências</strong>
+  Sabiston Textbook of Surgery, 21ª ed., Cap. 44 (Hernias). |
+  Zollinger's Atlas of Surgical Operations, 10ª ed., Op. 61–63. |
+  Netter's Atlas of Human Anatomy, 8ª ed., Prancha 250–252. |
+  HerniaSurge Group. International guidelines for groin hernia management. <em>Hernia.</em> 2018;22(1):1–165. |
+  EHS Clinical Guidelines. European Hernia Society. 2023. |
+  Köckerling F et al. TEP versus Lichtenstein — meta-analysis. <em>Surg Endosc.</em> 2022. |
+  O'Dwyer PJ et al. Watchful waiting — randomized trial. <em>Ann Surg.</em> 2006;244(2):167–173.
+</div>
+
+</div><!-- /container -->
+
+<script>
+  function toggle(header) {
+    header.parentElement.classList.toggle('open');
+  }
+  document.querySelectorAll('.section').forEach((s, i) => {
+    if ([0,1,2,4,9].includes(i)) s.classList.add('open');
+  });
+</script>
+</body>
+</html>

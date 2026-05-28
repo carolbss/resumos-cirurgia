@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colecistectomia Laparoscópica · Pocket Reference · Carolina 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0d0f14; --bg2: #13151c; --bg3: #1a1d26; --border: #252836;
+    --text: #c9cdd8; --text-dim: #6b7280;
+    --orange: #f97316; --orange-dim: #431a06; --orange-bg: #1c1208;
+    --purple: #a855f7; --purple-dim: #3b1668; --purple-bg: #17102a;
+    --cyan: #22d3ee; --cyan-dim: #064e5a; --cyan-bg: #071318;
+    --emerald: #10b981; --emerald-dim: #064e3b; --emerald-bg: #071c15;
+    --red: #ef4444; --yellow: #eab308; --green: #22c55e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0f14 0%, #071c15 50%, #071318 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1.75rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--emerald);
+    text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.4rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800; color: #fff; letter-spacing: -1px; line-height: 1.1;
+  }
+  .header h1 span { color: var(--emerald); }
+  .header-meta { display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap; }
+  .mpill {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 0.25rem 0.7rem;
+    font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--text-dim);
+  }
+  .mpill.e { border-color: var(--emerald); color: var(--emerald); }
+  .mpill.o { border-color: var(--orange);  color: var(--orange);  }
+  .mpill.p { border-color: var(--purple);  color: var(--purple);  }
+
+  /* LEGEND */
+  .legend {
+    display: flex; gap: 1.5rem; padding: 0.7rem 2rem;
+    background: var(--bg2); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 11px; }
+  .ldot { width: 9px; height: 9px; border-radius: 50%; }
+  .d-o { background: var(--orange); }
+  .d-p { background: var(--purple); }
+  .d-c { background: var(--cyan); }
+  .d-e { background: var(--emerald); }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+
+  /* GRID ROWS */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+
+  /* BLOCKS */
+  .block {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.1rem; margin-bottom: 1rem; overflow: hidden;
+  }
+  .block-title {
+    font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+    color: var(--orange); margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem; border-bottom: 1px solid var(--orange-dim);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .block-title .bnum {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-dim); background: var(--bg); padding: 0.15rem 0.4rem; border-radius: 4px;
+  }
+
+  /* COLOR CALLOUTS */
+  .o { background: var(--orange-bg); border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 0.65rem 0.9rem; margin: 0.6rem 0; color: #fde8d3; }
+  .p { background: var(--purple-bg); border-left: 3px solid var(--purple); border-radius: 0 8px 8px 0; padding: 0.65rem 0.9rem; margin: 0.6rem 0; color: #e9d5ff; }
+  .c { background: var(--cyan-bg);   border-left: 3px solid var(--cyan);   border-radius: 0 8px 8px 0; padding: 0.65rem 0.9rem; margin: 0.6rem 0; color: #cffafe; }
+  .e { background: var(--emerald-bg);border-left: 3px solid var(--emerald);border-radius: 0 8px 8px 0; padding: 0.65rem 0.9rem; margin: 0.6rem 0; color: #d1fae5; }
+
+  .lbl {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .lbl.o { color: var(--orange); } .lbl.p { color: var(--purple); }
+  .lbl.c { color: var(--cyan);   } .lbl.e { color: var(--emerald); }
+
+  /* TABLES */
+  .tw { overflow-x: auto; margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    background: var(--bg3); color: var(--emerald);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0.5rem 0.65rem; text-align: left; border: 1px solid var(--border);
+  }
+  td { padding: 0.5rem 0.65rem; border: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  tr:hover td { background: rgba(16,185,129,0.04); }
+
+  /* STEPS */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex; gap: 0.75rem; margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+  .steps li:last-child { border-bottom: none; margin-bottom: 0; }
+  .sn {
+    flex-shrink: 0; width: 28px; height: 28px;
+    background: var(--emerald-dim); color: var(--emerald); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px;
+  }
+  .sc { flex: 1; }
+  .st { font-weight: 600; color: #fff; font-size: 12.5px; margin-bottom: 0.2rem; }
+
+  /* LISTS */
+  ul { list-style: none; }
+  ul li { padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+  ul li::before { content: '▸'; position: absolute; left: 0; color: var(--emerald); }
+  ul.o-list li::before { color: var(--orange); }
+  ul.p-list li::before { color: var(--purple); }
+  ul.c-list li::before { color: var(--cyan); }
+
+  /* MNEMONIC */
+  .mnem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 0.5rem 0; }
+  .mcard {
+    background: var(--emerald-bg); border: 1px solid var(--emerald-dim);
+    border-radius: 10px; padding: 0.85rem;
+  }
+  .mword {
+    font-family: 'JetBrains Mono', monospace; font-size: 1.1rem;
+    font-weight: 700; color: var(--emerald); letter-spacing: 2px; margin-bottom: 0.5rem;
+  }
+  .mline { font-size: 12px; margin-bottom: 0.25rem; }
+  .ml { color: var(--emerald); font-weight: 700; margin-right: 0.4rem; }
+
+  /* BANCA BADGE */
+  .banca {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    background: var(--purple-dim); color: var(--purple);
+    border-radius: 4px; padding: 0.1rem 0.35rem; margin-left: 0.3rem; font-weight: 700;
+  }
+
+  /* HIGHLIGHT */
+  .hl  { color: var(--orange);  font-weight: 600; }
+  .hlp { color: var(--purple);  font-weight: 600; }
+  .hlc { color: var(--cyan);    font-weight: 600; }
+  .hle { color: var(--emerald); font-weight: 600; }
+
+  /* COMP CARDS */
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; }
+  .comp {
+    background: var(--bg3); border-radius: 10px; padding: 0.8rem;
+    border: 1px solid var(--border);
+  }
+  .comp.intra  { border-top: 2px solid var(--red);       }
+  .comp.precoce{ border-top: 2px solid var(--yellow);    }
+  .comp.tardia { border-top: 2px solid var(--text-dim);  }
+  .comp-type {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .comp.intra   .comp-type { color: var(--red);      }
+  .comp.precoce .comp-type { color: var(--yellow);   }
+  .comp.tardia  .comp-type { color: var(--text-dim); }
+  .comp-head { font-weight: 600; color: #fff; font-size: 12px; margin-bottom: 0.4rem; }
+
+  /* CALOT ANATOMY BOX */
+  .calot-box {
+    background: var(--bg3); border: 1px solid var(--emerald-dim);
+    border-radius: 12px; padding: 1rem; margin: 0.75rem 0;
+    position: relative;
+  }
+  .calot-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    color: var(--emerald); font-size: 0.9rem; margin-bottom: 0.75rem;
+  }
+  .calot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .calot-item { font-size: 12px; }
+  .calot-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--emerald); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+
+  /* CVS BOX */
+  .cvs-box {
+    background: var(--emerald-bg); border: 2px solid var(--emerald);
+    border-radius: 12px; padding: 1rem; margin: 0.75rem 0;
+  }
+  .cvs-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    color: var(--emerald); font-size: 1rem; margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+  .cvs-criteria { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+  .cvs-c {
+    background: rgba(16,185,129,0.1); border: 1px solid var(--emerald-dim);
+    border-radius: 8px; padding: 0.6rem; font-size: 12px; color: #d1fae5;
+  }
+  .cvs-c strong { color: var(--emerald); }
+
+  /* PORT CARDS */
+  .port-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0.6rem 0; }
+  .port-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.7rem; font-size: 12px;
+  }
+  .port-card:nth-child(1) .ptitle { color: var(--orange); }
+  .port-card:nth-child(2) .ptitle { color: var(--cyan); }
+  .port-card:nth-child(3) .ptitle { color: var(--purple); }
+  .port-card:nth-child(4) .ptitle { color: var(--emerald); }
+  .ptitle { font-weight: 700; font-size: 11px; margin-bottom: 0.35rem; }
+
+  /* STRASBERG */
+  .stras-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; align-items: start; }
+  .sg-lbl { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--orange); font-size: 12px; }
+  .sg-val { font-size: 12px; color: var(--text); }
+
+  /* REFS */
+  .refs {
+    margin-top: 1.5rem; padding: 0.9rem 1.1rem;
+    background: var(--bg3); border-radius: 8px;
+    font-size: 11px; color: var(--text-dim); border: 1px solid var(--border);
+  }
+  .refs strong { color: var(--text); display: block; margin-bottom: 0.4rem; }
+
+  /* SECTION DIVIDER */
+  .sdiv { height: 1px; background: var(--border); margin: 1rem 0; }
+
+  @media (max-width: 768px) {
+    .g2, .g3, .g4, .port-grid, .calot-grid, .cvs-criteria { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.5rem; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .block { border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">// pocket reference · cirurgia laparoscópica · carolina · 2026</div>
+  <h1>Colecistectomia <span>Laparoscópica</span></h1>
+  <div class="header-meta">
+    <span class="mpill e">Sabiston Cap. 54</span>
+    <span class="mpill e">Zollinger Cap. 34</span>
+    <span class="mpill o">HCPA · GHC · Santa Casa · PUC-RS · AMRIGS</span>
+    <span class="mpill p">CVS · Triângulo de Calot · LVB · Strasberg</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="ldot d-o"></div><span>Laranja = Conteúdo principal</span></div>
+  <div class="legend-item"><div class="ldot d-p"></div><span>Roxo = High-yield banca</span></div>
+  <div class="legend-item"><div class="ldot d-c"></div><span>Ciano = Mnemônico / dica</span></div>
+  <div class="legend-item"><div class="ldot d-e"></div><span>Verde = Anatomia / CVS</span></div>
+</div>
+
+<div class="container">
+
+<!-- ROW 1: Indicações + Diagnóstico -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">01</span>Indicações Cirúrgicas</div>
+    <div class="o">
+      <div class="lbl o">ABSOLUTAS</div>
+      <ul class="o-list">
+        <li>Colelitíase sintomática (cólica biliar recorrente)</li>
+        <li><strong>Colecistite aguda</strong> — cirurgia preferencial até 72h do início <span class="banca">HCPA</span></li>
+        <li>Coledocolitíase após CPRE (colecistectomia eletiva)</li>
+        <li>Pólipo &gt;10mm ou crescimento em série</li>
+        <li>Vesícula em porcelana (risco de Ca)</li>
+        <li>Colecistite alitiásica grave</li>
+      </ul>
+    </div>
+    <div class="p">
+      <div class="lbl p">⭐ HIGH-YIELD — 4 Fs DO CÁLCULO BILIAR</div>
+      <strong>Fat · Female · Forty · Fertile</strong><br>
+      Mulher, 40 anos, obesa, multípara → perfil clássico de colelitíase <span class="banca">AMRIGS 2022</span>
+    </div>
+    <div class="c">
+      <div class="lbl c">TIMING NA COLECISTITE AGUDA</div>
+      Cirurgia precoce (&lt;72h) = menor conversão, menor morbidade, menor internação.<br>
+      &gt;72h → tratar clinicamente; cirurgia após 6 semanas (intervalo).
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">02</span>Diagnóstico</div>
+    <div class="tw">
+      <table>
+        <tr><th>Exame</th><th>Achado</th><th>Observação</th></tr>
+        <tr><td><strong>USG</strong></td><td>Cálculos (hiperecogênicos + sombra acústica), parede &gt;4mm, líquido pericolicístico, Murphy sonográfico (+)</td><td>Sens. 95% para cálculos · <strong>exame de escolha</strong> <span class="banca">AMRIGS</span></td></tr>
+        <tr><td><strong>TC</strong></td><td>Colecistite complicada, empiema, perfuração, fístula</td><td>Não detecta cálculos pequenos (isodensity)</td></tr>
+        <tr><td><strong>CPRE</strong></td><td>Coledocolitíase — diagnóstico + tratamento</td><td>Seguida de colecistectomia eletiva</td></tr>
+        <tr><td><strong>CPRM</strong></td><td>Suspeita de coledocolitíase sem certeza clínica</td><td>Não invasiva, sem radiação</td></tr>
+        <tr><td><strong>Labs</strong></td><td>Leucocitose, FA↑, Bilirrubinas↑, TGO/TGP↑</td><td>Bilirrubina &gt;3: investigar coledocolitíase</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 2: Anatomia do Triângulo de Calot + CVS -->
+<div class="block">
+  <div class="block-title"><span class="bnum">03</span>Anatomia — Triângulo de Calot & Via Biliar</div>
+
+  <div class="g2" style="margin-bottom:0.75rem;">
+    <div>
+      <div class="calot-box">
+        <div class="calot-title">⚠ Triângulo de Calot</div>
+        <div class="calot-grid">
+          <div class="calot-item">
+            <div class="calot-lbl">Limite Superior</div>
+            Borda inferior do <strong>fígado</strong>
+          </div>
+          <div class="calot-item">
+            <div class="calot-lbl">Limite Medial</div>
+            <strong>Ducto hepático comum</strong> (hepaticocolédoco)
+          </div>
+          <div class="calot-item">
+            <div class="calot-lbl">Limite Lateral/Inferior</div>
+            <strong>Ducto cístico</strong>
+          </div>
+          <div class="calot-item">
+            <div class="calot-lbl">Conteúdo</div>
+            <strong>Artéria cística</strong> (ramo a. hepática D em ~75%)
+          </div>
+        </div>
+      </div>
+      <div class="p" style="margin-top:0.6rem;">
+        <div class="lbl p">⭐ VARIANTE ANATÔMICA — MAIS COBRADA</div>
+        Artéria hepática direita aberrante atravessa o triângulo de Calot em 10–15% → risco de lesão! Sempre identificar antes de clipar. <span class="banca">HCPA 2021</span>
+      </div>
+    </div>
+    <div>
+      <div class="cvs-box">
+        <div class="cvs-title">🟢 CVS — Critical View of Safety</div>
+        <p style="font-size:12px;color:#d1fae5;margin-bottom:0.5rem;">
+          Obrigatória antes de clipar qualquer estrutura. É a principal prevenção de lesão de via biliar.
+        </p>
+        <div class="cvs-criteria">
+          <div class="cvs-c">
+            <strong>Critério 1</strong><br>
+            Os 2/3 inferiores da <strong>placa hepatocística</strong> completamente deperitonizados (face anterior E posterior)
+          </div>
+          <div class="cvs-c">
+            <strong>Critério 2</strong><br>
+            Apenas <strong>2 estruturas</strong> entrando na vesícula: ducto cístico + artéria cística
+          </div>
+        </div>
+        <div style="margin-top:0.6rem;font-size:11px;color:rgba(209,250,229,0.7);">
+          Se CVS não atingida → colangiografia intraop ou conversão. Nunca clipar sem CVS!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="o">
+    <div class="lbl o">VIA BILIAR — RELAÇÕES ANATÔMICAS</div>
+    <div class="g3">
+      <div>
+        <strong>Ducto Hepático Comum</strong><br>
+        <span style="font-size:11px;color:#fde8d3;">Confluência do D. hepático D + E → 4 cm até junção com D. cístico</span>
+      </div>
+      <div>
+        <strong>Ducto Colédoco</strong><br>
+        <span style="font-size:11px;color:#fde8d3;">Após junção com ducto cístico → desce pelo ligamento hepatoduodenal → entra na 2ª porção do duodeno (papila de Vater)</span>
+      </div>
+      <div>
+        <strong>Dutos de Luschka</strong><br>
+        <span style="font-size:11px;color:#fde8d3;">Dutos acessórios entre leito hepático e vesícula → fonte de bile leak pós-op (Strasberg A)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3: Posição + Trocateres -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">04</span>Posição & Preparo</div>
+    <div class="o">
+      <div class="lbl o">POSICIONAMENTO</div>
+      <ul class="o-list">
+        <li><strong>Decúbito dorsal</strong> (supino)</li>
+        <li>Mesa: <strong>Trendelenburg reverso 20–30° + inclinação lateral esquerda 15°</strong> → desloca vísceras para longe do hilo hepático</li>
+        <li>Cirurgião: entre as pernas (ou à esquerda)</li>
+        <li>1º auxiliar: à esquerda do cirurgião</li>
+        <li>Monitor: à direita do paciente (à altura da cabeça)</li>
+        <li>Braço D aduzido ao corpo</li>
+      </ul>
+    </div>
+    <div class="c">
+      <div class="lbl c">PREPARO PRÉ-OP</div>
+      <ul class="c-list">
+        <li>ATB profilaxia: Cefazolina 1–2g IV na indução (dose única)</li>
+        <li>Jejum 6h sólidos / 2h líquidos (ERAS)</li>
+        <li>SNG se estômago distendido</li>
+        <li>Heparina SC + meia elástica</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">05</span>Configuração dos Trocateres (4 portas)</div>
+    <div class="port-grid">
+      <div class="port-card">
+        <div class="ptitle">T1 — Câmera</div>
+        📍 Umbilical<br>
+        10–12 mm<br>
+        Câmera 30°
+      </div>
+      <div class="port-card">
+        <div class="ptitle">T2 — Fundo</div>
+        📍 Subcostal D<br>
+        5 mm<br>
+        Retração fundo (cranial)
+      </div>
+      <div class="port-card">
+        <div class="ptitle">T3 — Infundíbulo</div>
+        📍 Epigástrico / HCD<br>
+        5 mm<br>
+        Retração infundíbulo (lateral)
+      </div>
+      <div class="port-card">
+        <div class="ptitle">T4 — Trabalho</div>
+        📍 Subcostal médio D<br>
+        5 mm<br>
+        Dissecção, clip, tesoura
+      </div>
+    </div>
+    <div class="p" style="margin-top:0.5rem;">
+      <div class="lbl p">⭐ PRINCÍPIO DA TRAÇÃO LATERAL</div>
+      Infundíbulo tracionado <strong>lateralmente</strong> (não cranialmente!) → abre o triângulo de Calot, afasta ducto hepático da linha de dissecção. Tração cranial fecha o triângulo! <span class="banca">HCPA 2022</span>
+    </div>
+    <div class="o" style="margin-top:0.5rem;">
+      <div class="lbl o">PNEUMOPERITÔNIO</div>
+      Veress umbilical ou Hassan (reoperados/obesos) · CO₂ 12–15 mmHg · câmera 30°
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 4: Técnica Passo a Passo -->
+<div class="block">
+  <div class="block-title"><span class="bnum">06</span>Técnica Cirúrgica — Passo a Passo</div>
+
+  <div class="p" style="margin-bottom:1rem;">
+    <div class="lbl p">⭐ SEQUÊNCIA OBRIGATÓRIA — ALTA FREQUÊNCIA EM PROVAS</div>
+    <strong>IDENTIFICA → TRACIONA → DISSECA → CVS → CLIPA → SECCIONA → REMOVE DO LEITO → EXTRAI</strong>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="sn">1</div>
+      <div class="sc">
+        <div class="st">Pneumoperitônio & Introdução da Ótica</div>
+        Agulha de Veress umbilical → CO₂ 12–15 mmHg → trocar de 10–12mm → laparoscópio 30°. Confirmar posição intracavitária (teste de Palmer).
+      </div>
+    </li>
+    <li>
+      <div class="sn">2</div>
+      <div class="sc">
+        <div class="st">Inspeção & Introdução dos Trocateres de Trabalho</div>
+        Exploração sistemática da cavidade. Inserir T2 (subcostal D), T3 (epigástrico) e T4 (trabalho) sob visão direta. Triangulação com alvo no hilo da vesícula.
+      </div>
+    </li>
+    <li>
+      <div class="sn">3</div>
+      <div class="sc">
+        <div class="st">Tração do Fundo + Tração Lateral do Infundíbulo</div>
+        T2: pinça de Babcock apreende o fundo → tração cranial (expõe face inferior do fígado). T3: pinça de Maryland apreende infundíbulo → tração <strong>lateral</strong> (abre o triângulo de Calot). Posição: Trendelenburg reverso + inclinação E.
+      </div>
+    </li>
+    <li>
+      <div class="sn">4</div>
+      <div class="sc">
+        <div class="st">Dissecção do Triângulo de Calot</div>
+        Gancho monopolar ou bisturi harmônico (T4). Iniciar pelo peritônio visceral anterior do triângulo → separar tecido adiposo → expor ducto cístico + artéria cística. <strong>Dissecar face anterior E posterior</strong> (deperitonizar placa hepatocística). Progressão cuidadosa até atingir CVS.
+        <div class="e" style="margin-top:0.4rem;">
+          <div class="lbl e">PONTO CRÍTICO</div>
+          Não avançar além da confluência ducto hepático/cístico. Se não encontrar plano seguro → colangiografia ou conversão imediata.
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="sn">5</div>
+      <div class="sc">
+        <div class="st">Confirmação do CVS — Critical View of Safety</div>
+        <strong>Verificar os 2 critérios</strong> antes de qualquer clipagem:
+        <ul style="margin-top:0.3rem;">
+          <li>2/3 inferiores da placa hepatocística deperitonizados (ant. + post.)</li>
+          <li>Apenas 2 estruturas visíveis entrando na vesícula</li>
+        </ul>
+        Se houver dúvida anatômica → <strong>colangiografia intraoperatória</strong> (cateter no ducto cístico).
+      </div>
+    </li>
+    <li>
+      <div class="sn">6</div>
+      <div class="sc">
+        <div class="st">Clipagem do Ducto Cístico e da Artéria Cística</div>
+        <div class="g2" style="margin-top:0.3rem;">
+          <div>
+            <strong>Ducto Cístico:</strong> 2 clipes proximais (lado colédoco) + 1 clipe distal (lado vesícula). Seccionar com tesoura <em>entre o clipe proximal e o distal</em>. Coto &lt;1cm.
+          </div>
+          <div>
+            <strong>Artéria Cística:</strong> 2 clipes proximais + 1 distal. Seccionar entre eles. Confirmar que não há ramos antes de clipar.
+          </div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="sn">7</div>
+      <div class="sc">
+        <div class="st">Dissecção da Vesícula do Leito Hepático</div>
+        Gancho monopolar na interface entre adventícia da vesícula e leito hepático. Tração do fundo cranial + manobras alternadas de tração/contratração. Hemostasia contínua. Cuidado com dutos de Luschka (fonte de bile leak).
+      </div>
+    </li>
+    <li>
+      <div class="sn">8</div>
+      <div class="sc">
+        <div class="st">Colangiografia Intraoperatória (se indicada)</div>
+        Indicações: anatomia incerta, suspeita de coledocolitíase, bilirrubinas elevadas, dilatação de colédoco no USG. Cateter pelo ducto cístico → contraste iodado → fluoroscopia.
+      </div>
+    </li>
+    <li>
+      <div class="sn">9</div>
+      <div class="sc">
+        <div class="st">Revisão de Hemostasia & Dreno</div>
+        Irrigar e aspirar o leito. Dreno subhepático <strong>se:</strong> sangramento do leito, bile leak suspeito (dissecção dificultosa), colecistite complicada, empyema. Dreno blake ou penrose pela porta lateral.
+      </div>
+    </li>
+    <li>
+      <div class="sn">10</div>
+      <div class="sc">
+        <div class="st">Extração da Vesícula & Fechamento</div>
+        Endobag → retirar pelo trocar epigástrico (T3) ou umbilical (ampliar se necessário). Fechar fáscia do trocar de 10–12mm (Vicryl 0). Pele: Monocryl 4-0 intradérmico.
+      </div>
+    </li>
+  </ol>
+
+  <div class="c">
+    <div class="lbl c">MNEMÔNICO DO PASSO A PASSO</div>
+    <strong>P-I-T-D-C-S-L-E</strong> → <strong>P</strong>neumo · <strong>I</strong>nspeciona · <strong>T</strong>raciona · <strong>D</strong>isseca Calot · <strong>C</strong>VS → Clipa · <strong>S</strong>ecciona · <strong>L</strong>eito hepático · <strong>E</strong>xtrai em bag
+  </div>
+</div>
+
+<!-- ROW 5: Instrumentação + Fios -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">07</span>Instrumentação — Mão a Mão</div>
+    <div class="tw">
+      <table>
+        <tr>
+          <th>Momento</th>
+          <th style="color:var(--cyan)">🫲 Mão Esq.</th>
+          <th style="color:var(--orange)">🫱 Mão Dir.</th>
+        </tr>
+        <tr><td>Tração fundo</td><td>Babcock (fundo)</td><td>Câmera</td></tr>
+        <tr><td>Dissecção Calot</td><td>Maryland (infundíbulo — tração lat.)</td><td>Gancho monopolar / harmônico</td></tr>
+        <tr><td>Clipagem</td><td>Maryland (estabiliza estrutura)</td><td>Clip applicator (Hem-o-lok / titan.)</td></tr>
+        <tr><td>Secção</td><td>Babcock (retém coto)</td><td>Tesoura laparoscópica</td></tr>
+        <tr><td>Dissecção leito</td><td>Babcock (tração vesícula)</td><td>Gancho monopolar</td></tr>
+        <tr><td>Extração</td><td>Maryland (abre bag)</td><td>Babcock (deposita na bag)</td></tr>
+        <tr><td>Lavagem</td><td>Cânula aspiração/irrigação</td><td>Cânula aspiração/irrigação</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">08</span>Tabela de Fios</div>
+    <div class="tw">
+      <table>
+        <tr><th>Uso</th><th>Fio</th><th>Cal.</th><th>Técnica</th></tr>
+        <tr>
+          <td>Ducto cístico / artéria cística</td>
+          <td>Clipes metálicos (titânio) ou Hem-o-lok</td>
+          <td>—</td>
+          <td>2 proximal + 1 distal</td>
+        </tr>
+        <tr>
+          <td>Ducto cístico longo/largo (alt.)</td>
+          <td>Endoloop PDS II ou Vicryl</td>
+          <td>0</td>
+          <td>Endoloop pré-formado</td>
+        </tr>
+        <tr>
+          <td>Fáscia trocar 10–12mm</td>
+          <td>Vicryl (polyglactin 910)</td>
+          <td>0</td>
+          <td>Pontos simples ou em X</td>
+        </tr>
+        <tr>
+          <td>Subcutâneo</td>
+          <td>Monocryl 3-0</td>
+          <td>3-0</td>
+          <td>Pontos simples absorvíveis</td>
+        </tr>
+        <tr>
+          <td>Pele</td>
+          <td>Monocryl 4-0</td>
+          <td>4-0</td>
+          <td>Chuleio intradérmico</td>
+        </tr>
+        <tr>
+          <td>Sutura de coledocorrafia (raro)</td>
+          <td>PDS 5-0</td>
+          <td>5-0</td>
+          <td>Pontos separados</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 6: Complicações + Strasberg -->
+<div class="block">
+  <div class="block-title"><span class="bnum">09</span>Complicações</div>
+
+  <div class="comp-grid" style="margin-bottom:1rem;">
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Lesão de Via Biliar (LVB)</div>
+      Incidência: 0,3–0,5% (laparo) vs. 0,1–0,2% (aberta). Causa: não atingir CVS, anatomia variante, tração excessiva. Diagnóstico intraop ou pós-op (bile leak, icterícia). <span class="banca">HCPA</span>
+    </div>
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Sangramento</div>
+      Artéria cística (clipagem inadequada), leito hepático, artéria hepática D aberrante. Manejo: coagulação, clip adicional. Conversão se não controlável.
+    </div>
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Lesão de Estruturas Adjacentes</div>
+      Duodeno, cólon D, estômago, vasos do hilo. Reconhecimento imediato obrigatório.
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce</div>
+      <div class="comp-head">Bile Leak</div>
+      Duto de Luschka, coto cístico deslizante, LVB. Dx: colangiorressonância ou CPRE. Tto: prótese endoscópica (CPRE) ± drenagem percutânea. <span class="banca">PUC-RS</span>
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce</div>
+      <div class="comp-head">Abscesso Subhepático</div>
+      Coleção infectada no leito da vesícula. Dx: USG / TC. Tto: drenagem percutânea + ATB. Fator: bile leak, hemostasia inadequada.
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce</div>
+      <div class="comp-head">Icterícia Pós-op</div>
+      LVB (oclusão / clipe mal posto), coledocolitíase residual, edema do hilo. Dx: CPRM → CPRE ou reoperação.
+    </div>
+    <div class="comp tardia">
+      <div class="comp-type">🕐 Tardias</div>
+      <div class="comp-head">Estenose de Via Biliar</div>
+      Sequela de LVB. Clínica: colangite recorrente, icterícia. Tto: dilatação endoscópica ou reconstrução cirúrgica (hepaticojejunostomia em Y de Roux). <span class="banca">HCPA</span>
+    </div>
+    <div class="comp tardia">
+      <div class="comp-type">🕐 Tardias</div>
+      <div class="comp-head">Sínd. Pós-Colecistectomia</div>
+      Dor biliar persistente pós-op. Causas: coledocolitíase residual, estenose, disfunção esfíncter de Oddi, cisto cístico longo.
+    </div>
+    <div class="comp tardia">
+      <div class="comp-type">🕐 Tardias</div>
+      <div class="comp-head">Hérnia de Trocar</div>
+      Trocar de 10–12mm não fechado. Prevenir com Vicryl 0 na fáscia.
+    </div>
+  </div>
+
+  <div class="p">
+    <div class="lbl p">⭐ CLASSIFICAÇÃO DE STRASBERG — LVB (HIGH-YIELD HCPA / PUC-RS)</div>
+    <div class="stras-grid">
+      <span class="sg-lbl">A</span><span class="sg-val">Bile leak do coto do ducto cístico ou dos dutos de Luschka (menor; tto endoscópico)</span>
+      <span class="sg-lbl">B</span><span class="sg-val">Oclusão de um setor do ducto hepático direito aberrante (sem secção)</span>
+      <span class="sg-lbl">C</span><span class="sg-val">Secção de setor do ducto hepático direito aberrante sem oclusão (bile leak)</span>
+      <span class="sg-lbl">D</span><span class="sg-val">Lesão lateral do hepaticocolédoco — lacerações, não transsecção completa</span>
+      <span class="sg-lbl">E1–E5</span><span class="sg-val">Transsecção completa do hepaticocolédoco em diferentes níveis (equivalente Bismuth 1–5) → reconstrução cirúrgica</span>
+    </div>
+    <div style="margin-top:0.5rem;font-size:12px;">
+      <span class="hl">E1</span> = &gt;2cm do confluente; <span class="hl">E2</span> = &lt;2cm; <span class="hl">E3</span> = ao nível do confluente; <span class="hl">E4</span> = envolve confluente; <span class="hl">E5</span> = setor D aberrante + via biliar principal
+    </div>
+  </div>
+</div>
+
+<!-- ROW 7: Conversão + Casos Especiais -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">10</span>Critérios de Conversão para Aberta</div>
+    <div class="p">
+      <div class="lbl p">⭐ HIGH-YIELD GHC / AMRIGS</div>
+      <ul class="p-list">
+        <li>Impossibilidade de atingir CVS com segurança</li>
+        <li>Sangramento não controlável por laparoscopia</li>
+        <li>Suspeita de lesão de via biliar intraoperatória</li>
+        <li>Anatomia do hilo não identificável (inflamação densa, fibrose)</li>
+        <li>Câncer de vesícula suspeito (exige linfadenectomia)</li>
+        <li>Síndrome de Mirizzi (cálculo impactado no infundíbulo comprimindo hepaticocolédoco)</li>
+        <li>Fístula colecistocólica ou colecistoduodenal</li>
+      </ul>
+    </div>
+    <div class="c">
+      <div class="lbl c">DICA</div>
+      Taxa de conversão: 5–10% em colecistite aguda, &lt;2% em eletiva. Conversão não é falha — é decisão cirúrgica segura!
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">11</span>Casos Especiais</div>
+    <div class="tw">
+      <table>
+        <tr><th>Situação</th><th>Adaptação</th></tr>
+        <tr><td>Colecistite aguda grave (&gt;72h)</td><td>ATB + drenagem percutânea → cirurgia após 6 sem. <span class="banca">AMRIGS</span></td></tr>
+        <tr><td>Gestante (2º tri)</td><td>CO₂ ≤12mmHg; Trendelenburg leve; monitor fetal; laparo segura <span class="banca">HCPA</span></td></tr>
+        <tr><td>Síndrome de Mirizzi</td><td>Conversão quase sempre necessária; coledocorrafia sobre sonda T</td></tr>
+        <tr><td>Câncer de vesícula incidental</td><td>T1a: colecistectomia simples. T1b+: reoperação com margem hepática 2cm + linfadenectomia</td></tr>
+        <tr><td>Obesidade mórbida</td><td>Laparo preferencial; Trendelenburg mais agressivo; CO₂ pode ser 15mmHg</td></tr>
+        <tr><td>Cirrose / hipertensão portal</td><td>Alto risco de sangramento → ATB profilático estendido; dreno obrigatório; considerar aberta</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 8: Mnemônicos + Bancas -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">12</span>Mnemônicos</div>
+    <div class="mnem-grid">
+      <div class="mcard">
+        <div class="mword">4 Fs</div>
+        <div class="mline"><span class="ml">F</span>at — obesidade</div>
+        <div class="mline"><span class="ml">F</span>emale — sexo feminino</div>
+        <div class="mline"><span class="ml">F</span>orty — 40 anos</div>
+        <div class="mline"><span class="ml">F</span>ertile — multípara</div>
+        <div style="margin-top:0.5rem;font-size:11px;color:var(--text-dim);">Fatores de risco para colelitíase</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">CVS</div>
+        <div class="mline"><span class="ml">C</span>ritical</div>
+        <div class="mline"><span class="ml">V</span>iew of</div>
+        <div class="mline"><span class="ml">S</span>afety</div>
+        <div style="margin-top:0.5rem;font-size:11px;color:var(--text-dim);">Obrigatória antes de clipar qualquer estrutura no hilo!</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">2 + 1</div>
+        <div class="mline"><span class="ml">2</span>clipes PROXIMAIS (colédoco)</div>
+        <div class="mline"><span class="ml">+</span></div>
+        <div class="mline"><span class="ml">1</span>clipe DISTAL (vesícula)</div>
+        <div style="margin-top:0.5rem;font-size:11px;color:var(--text-dim);">Ducto cístico E artéria cística. Seccionar entre proximal e distal.</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">CALOT</div>
+        <div class="mline"><span class="ml">C</span>ístico + artéria (identificar)</div>
+        <div class="mline"><span class="ml">A</span>bre o triângulo (tração lateral)</div>
+        <div class="mline"><span class="ml">L</span>impeza do peritônio (ant + post)</div>
+        <div class="mline"><span class="ml">O</span>btém o CVS</div>
+        <div class="mline"><span class="ml">T</span>ira (clipa + secciona)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">13</span>Temas de Prova por Banca</div>
+    <div class="tw">
+      <table>
+        <tr><th>Banca</th><th>Temas mais cobrados</th></tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">HCPA</span></td>
+          <td>CVS e prevenção de LVB; classificação Strasberg; colecistite aguda: timing cirúrgico; gestante; colangiografia intraop</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">GHC</span></td>
+          <td>Indicações cirúrgicas; critérios de conversão; Sínd. de Mirizzi; antibioticoterapia na colecistite</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">AMRIGS</span></td>
+          <td>4Fs; diagnóstico (USG); timing na colecistite aguda; coledocolitíase: fluxograma; abscesso + drenagem percutânea</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">PUC-RS</span></td>
+          <td>Bile leak: diagnóstico e tratamento endoscópico; Strasberg; anatomia do triângulo de Calot; variantes anatômicas</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">Santa Casa</span></td>
+          <td>Anatomia da via biliar; dutos de Luschka; técnica de extração; hérnia de trocar</td>
+        </tr>
+      </table>
+    </div>
+    <div class="p" style="margin-top:0.75rem;">
+      <div class="lbl p">🎯 QUESTÃO PADRÃO RECORRENTE</div>
+      <ol style="list-style:decimal;padding-left:1.25rem;">
+        <li style="margin-bottom:0.4rem;">Quando indicar colangiografia intraoperatória? <em>→ Anatomia incerta, suspeita de coledocolitíase, dilatação de colédoco no USG, bilirrubinas alteradas</em></li>
+        <li style="margin-bottom:0.4rem;">Bile leak pós-colecistectomia: conduta? <em>→ CPRE + prótese biliar + drenagem percutânea se coleção</em></li>
+        <li>LVB tipo Strasberg E: tratamento definitivo? <em>→ Hepaticojejunostomia em Y de Roux (centros especializados)</em></li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<!-- REFERÊNCIAS -->
+<div class="refs">
+  <strong>📚 Referências</strong>
+  Sabiston Textbook of Surgery, 21ª ed., Cap. 54 (Gallbladder and Biliary Tract). |
+  Zollinger's Atlas of Surgical Operations, 10ª ed., Op. 34–36. |
+  Strasberg SM. Biliary injury in laparoscopic surgery. <em>J Am Coll Surg.</em> 2002. |
+  Wakabayashi G et al. Tokyo Guidelines 2018 — acute cholecystitis. <em>J Hepatobiliary Pancreat Sci.</em> 2018. |
+  Pucher PH et al. Outcome trends and safety measures after 30 years of laparoscopic cholecystectomy. <em>Surg Endosc.</em> 2018. |
+  Stinton LM, Shaffer EA. Epidemiology of gallbladder disease: cholelithiasis and cancer. <em>Gut Liver.</em> 2012.
+</div>
+
+</div><!-- /container -->
+</body>
+</html>

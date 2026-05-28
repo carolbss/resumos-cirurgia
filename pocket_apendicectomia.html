@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apendicectomia Laparoscópica · Pocket Reference · Carolina 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:#0d0f14; --bg2:#13151c; --bg3:#1a1d26; --border:#252836;
+    --text:#c9cdd8; --text-dim:#6b7280;
+    --orange:#f97316; --orange-dim:#431a06; --orange-bg:#1c1208;
+    --purple:#a855f7; --purple-dim:#3b1668; --purple-bg:#17102a;
+    --cyan:#22d3ee;  --cyan-dim:#064e5a;  --cyan-bg:#071318;
+    --red:#ef4444; --yellow:#eab308; --green:#22c55e;
+  }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:13px; line-height:1.65; }
+
+  /* ── HEADER ── */
+  .header {
+    background:linear-gradient(135deg,#0d0f14 0%,#17102a 50%,#071318 100%);
+    border-bottom:1px solid var(--border); padding:1.75rem 2rem;
+    position:relative; overflow:hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-40%; right:-5%;
+    width:500px; height:500px;
+    background:radial-gradient(circle,rgba(168,85,247,.08) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hdr-tag { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--cyan); text-transform:uppercase; letter-spacing:3px; margin-bottom:.4rem; }
+  .header h1 { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:#fff; letter-spacing:-1px; line-height:1.1; }
+  .header h1 span { color:var(--orange); }
+  .hdr-meta { display:flex; gap:.75rem; margin-top:.75rem; flex-wrap:wrap; }
+  .mpill { background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:.25rem .7rem; font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--text-dim); }
+  .mpill.o { border-color:var(--orange); color:var(--orange); }
+  .mpill.p { border-color:var(--purple); color:var(--purple); }
+  .mpill.c { border-color:var(--cyan);   color:var(--cyan);   }
+
+  /* ── LEGEND ── */
+  .legend { display:flex; gap:1.5rem; padding:.6rem 2rem; background:var(--bg2); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .li { display:flex; align-items:center; gap:.4rem; font-size:11px; }
+  .ld { width:9px; height:9px; border-radius:50%; }
+  .d-o{background:var(--orange);} .d-p{background:var(--purple);} .d-c{background:var(--cyan);}
+
+  /* ── LAYOUT ── */
+  .container { max-width:1200px; margin:0 auto; padding:1.5rem 2rem 3rem; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; }
+
+  /* ── BLOCK ── */
+  .block { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:1.1rem; margin-bottom:1rem; }
+  .block-title { font-family:'Syne',sans-serif; font-size:.85rem; font-weight:700; color:var(--orange); margin-bottom:.75rem; padding-bottom:.35rem; border-bottom:1px solid var(--orange-dim); display:flex; align-items:center; gap:.5rem; }
+  .bnum { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); background:var(--bg); padding:.15rem .4rem; border-radius:4px; }
+
+  /* ── CALLOUTS ── */
+  .o { background:var(--orange-bg); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:.65rem .9rem; margin:.6rem 0; color:#fde8d3; }
+  .p { background:var(--purple-bg); border-left:3px solid var(--purple); border-radius:0 8px 8px 0; padding:.65rem .9rem; margin:.6rem 0; color:#e9d5ff; }
+  .c { background:var(--cyan-bg);   border-left:3px solid var(--cyan);   border-radius:0 8px 8px 0; padding:.65rem .9rem; margin:.6rem 0; color:#cffafe; }
+
+  .lbl { font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:1px; font-weight:700; margin-bottom:.3rem; }
+  .lbl.o{color:var(--orange);} .lbl.p{color:var(--purple);} .lbl.c{color:var(--cyan);}
+
+  /* ── TABLES ── */
+  .tw { overflow-x:auto; margin:.5rem 0; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { background:var(--bg3); color:var(--orange); font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.5px; padding:.5rem .65rem; text-align:left; border:1px solid var(--border); }
+  td { padding:.5rem .65rem; border:1px solid var(--border); vertical-align:top; line-height:1.5; }
+  tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+  tr:hover td { background:rgba(249,115,22,.04); }
+
+  /* ── STEPS ── */
+  .steps { list-style:none; }
+  .steps li { display:flex; gap:.75rem; margin-bottom:.75rem; padding-bottom:.75rem; border-bottom:1px solid var(--border); }
+  .steps li:last-child { border-bottom:none; margin-bottom:0; }
+  .sn { flex-shrink:0; width:28px; height:28px; background:var(--orange-dim); color:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:11px; }
+  .sc { flex:1; }
+  .st { font-weight:600; color:#fff; font-size:12.5px; margin-bottom:.2rem; }
+
+  /* ── LISTS ── */
+  ul { list-style:none; }
+  ul li { padding:.2rem 0 .2rem 1rem; position:relative; }
+  ul li::before { content:'▸'; position:absolute; left:0; color:var(--orange); }
+  ul.p-list li::before { color:var(--purple); }
+  ul.c-list li::before { color:var(--cyan); }
+
+  /* ── SCORE GRID ── */
+  .score-grid { display:grid; grid-template-columns:auto 1fr auto; gap:.35rem 1rem; align-items:center; font-size:12px; margin:.6rem 0; }
+  .sp { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--orange); }
+  .sl { color:var(--text-dim); font-size:10px; text-align:right; }
+
+  /* ── PORT CARDS ── */
+  .port-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin:.6rem 0; }
+  .pcard { background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:.7rem; font-size:12px; }
+  .pcard:nth-child(1) .pt { color:var(--orange); }
+  .pcard:nth-child(2) .pt { color:var(--cyan); }
+  .pcard:nth-child(3) .pt { color:var(--purple); }
+  .pt { font-weight:700; font-size:11px; margin-bottom:.35rem; }
+
+  /* ── HANDS GRID ── */
+  .hands { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:.6rem 0; }
+  .hcard { background:var(--bg3); border-radius:10px; padding:.9rem; border:1px solid var(--border); }
+  .htitle { font-family:'Syne',sans-serif; font-weight:700; font-size:.85rem; margin-bottom:.6rem; padding-bottom:.35rem; border-bottom:1px solid var(--border); }
+  .hcard:nth-child(1) .htitle { color:var(--cyan); }
+  .hcard:nth-child(2) .htitle { color:var(--orange); }
+  .hitem { font-size:12px; margin-bottom:.35rem; padding-left:.75rem; position:relative; }
+  .hitem::before { content:'▸'; position:absolute; left:0; color:var(--text-dim); }
+
+  /* ── COMP CARDS ── */
+  .comp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:.65rem; }
+  .comp { background:var(--bg3); border-radius:10px; padding:.8rem; border:1px solid var(--border); }
+  .comp.intra   { border-top:2px solid var(--red); }
+  .comp.precoce { border-top:2px solid var(--yellow); }
+  .comp.tardia  { border-top:2px solid var(--text-dim); }
+  .comp-type { font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; margin-bottom:.3rem; }
+  .comp.intra   .comp-type { color:var(--red); }
+  .comp.precoce .comp-type { color:var(--yellow); }
+  .comp.tardia  .comp-type { color:var(--text-dim); }
+  .comp-head { font-weight:600; color:#fff; font-size:12px; margin-bottom:.35rem; }
+
+  /* ── MNEMONIC ── */
+  .mnem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin:.5rem 0; }
+  .mcard { background:var(--cyan-bg); border:1px solid var(--cyan-dim); border-radius:10px; padding:.85rem; }
+  .mword { font-family:'JetBrains Mono',monospace; font-size:1.05rem; font-weight:700; color:var(--cyan); letter-spacing:2px; margin-bottom:.5rem; }
+  .mline { font-size:12px; margin-bottom:.25rem; }
+  .ml { color:var(--cyan); font-weight:700; margin-right:.4rem; }
+
+  /* ── BANCA ── */
+  .banca { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9px; background:var(--purple-dim); color:var(--purple); border-radius:4px; padding:.1rem .35rem; margin-left:.3rem; font-weight:700; }
+
+  /* ── HIGHLIGHTS ── */
+  .hl  { color:var(--orange); font-weight:600; }
+  .hlp { color:var(--purple); font-weight:600; }
+  .hlc { color:var(--cyan);   font-weight:600; }
+
+  /* ── REFS ── */
+  .refs { margin-top:1.5rem; padding:.9rem 1.1rem; background:var(--bg3); border-radius:8px; font-size:11px; color:var(--text-dim); border:1px solid var(--border); }
+  .refs strong { color:var(--text); display:block; margin-bottom:.4rem; }
+
+  @media (max-width:768px) {
+    .g2,.g3,.g4,.port-grid,.hands { grid-template-columns:1fr; }
+    .header h1 { font-size:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-tag">// pocket reference · cirurgia laparoscópica · carolina · 2026</div>
+  <h1>Apendicectomia <span>Laparoscópica</span></h1>
+  <div class="hdr-meta">
+    <span class="mpill o">Sabiston Cap. 51</span>
+    <span class="mpill o">Zollinger Cap. 77</span>
+    <span class="mpill c">Netter Prancha 267–270</span>
+    <span class="mpill p">HCPA · GHC · Santa Casa · PUC-RS · AMRIGS</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="li"><div class="ld d-o"></div><span>Laranja = Conteúdo principal</span></div>
+  <div class="li"><div class="ld d-p"></div><span>Roxo = High-yield banca</span></div>
+  <div class="li"><div class="ld d-c"></div><span>Ciano = Mnemônico / dica</span></div>
+</div>
+
+<div class="container">
+
+<!-- ══ ROW 1: Quadro Clínico + Alvarado ══ -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">01</span>Quadro Clínico & Sinais</div>
+    <div class="p">
+      <div class="lbl p">⭐ TRÍADE CLÁSSICA — SEQUÊNCIA OBRIGATÓRIA</div>
+      <strong>Dor periumbilical → migra FID · Anorexia · Náuseas/Vômitos</strong><br>
+      Sequência de Murphy apendicular: DOR → ANOREXIA → VÔMITOS (nesta ordem!) <span class="banca">AMRIGS</span>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>Sinal</th><th>Manobra</th><th>Significado</th></tr>
+        <tr><td><strong>McBurney</strong></td><td>Dor no ponto 1/3 ext. linha espíno-umbilical D</td><td>Sensibilidade apendicular</td></tr>
+        <tr><td><strong>Blumberg</strong></td><td>Dor à descompressão brusca da FID</td><td>Irritação peritoneal</td></tr>
+        <tr><td><strong>Rovsing</strong></td><td>Palpar FIE → dor na FID</td><td>Peritonite localizada</td></tr>
+        <tr><td><strong>Psoas</strong></td><td>Extensão da coxa D → dor</td><td>Apêndice <strong>retrocecal</strong></td></tr>
+        <tr><td><strong>Obturador</strong></td><td>Rotação interna coxa D → dor</td><td>Apêndice <strong>pélvico</strong></td></tr>
+      </table>
+    </div>
+    <div class="o">
+      <div class="lbl o">EXAMES DE IMAGEM</div>
+      <strong>USG:</strong> apêndice &gt;6mm, não compressível · Sens. 75–90% · Limitado em obesos e retrocecal<br>
+      <strong>TC:</strong> sens. 94–98% · 1ª escolha em adultos com USG inconclusivo <span class="banca">PUC-RS</span><br>
+      <strong>RNM:</strong> 1ª escolha na gestante (sem radiação) <span class="banca">HCPA</span>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">02</span>Score de Alvarado — MANTRELS</div>
+    <div class="score-grid">
+      <span class="sp">1</span><span>Migração da dor para FID</span><span class="sl">M</span>
+      <span class="sp">1</span><span>Anorexia</span><span class="sl">A</span>
+      <span class="sp">1</span><span>Náuseas / Vômitos</span><span class="sl">N</span>
+      <span class="sp">2</span><span>Tenderness (sensibilidade) em FID</span><span class="sl">T</span>
+      <span class="sp">1</span><span>Rebote — Blumberg (+)</span><span class="sl">R</span>
+      <span class="sp">1</span><span>Elevação da temperatura (&gt;37,3°C)</span><span class="sl">E</span>
+      <span class="sp">2</span><span>Leucocitose (&gt;10.000)</span><span class="sl">L</span>
+      <span class="sp">1</span><span>Shift à esquerda (desvio)</span><span class="sl">S</span>
+    </div>
+    <div class="c">
+      <div class="lbl c">INTERPRETAÇÃO — MÁXIMO 10 PONTOS</div>
+      <strong class="hl">≥ 7</strong> → Cirurgia imediata &nbsp;|&nbsp;
+      <strong>5–6</strong> → Observação / imagem &nbsp;|&nbsp;
+      <strong class="hlp">≤ 4</strong> → Apendicite improvável
+    </div>
+    <div class="p">
+      <div class="lbl p">⭐ HIGH-YIELD — DIAGNÓSTICO DIFERENCIAL</div>
+      <div class="g2" style="margin-top:.3rem;gap:.5rem;">
+        <div>
+          <strong style="color:var(--purple);">Mulher fértil:</strong>
+          <ul class="p-list">
+            <li>Gravidez ectópica ⚠️</li>
+            <li>Torção de cisto ovariano</li>
+            <li>DIP</li>
+            <li>Ruptura folicular</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--purple);">Geral:</strong>
+          <ul class="p-list">
+            <li>Adenite mesentérica</li>
+            <li>Doença de Crohn</li>
+            <li>Diverticulite de Meckel</li>
+            <li>Pielonefrite D</li>
+          </ul>
+        </div>
+      </div>
+      Laparo = método de escolha em <strong>mulheres em idade fértil</strong> — avalia pelve concomitantemente. <span class="banca">GHC 2019</span> <span class="banca">AMRIGS 2021</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROW 2: Anatomia + Posições ══ -->
+<div class="block">
+  <div class="block-title"><span class="bnum">03</span>Anatomia, Posições & Vascularização</div>
+  <div class="g3">
+    <div>
+      <div class="o">
+        <div class="lbl o">POSIÇÕES DO APÊNDICE</div>
+        <div class="tw" style="margin-top:.3rem;">
+          <table>
+            <tr><th>Posição</th><th>Freq.</th><th>Sinal (+)</th></tr>
+            <tr><td><strong>Retrocecal</strong></td><td><span class="hl">65%</span></td><td>Psoas</td></tr>
+            <tr><td><strong>Pélvico</strong></td><td>25%</td><td>Obturador</td></tr>
+            <tr><td>Subcecal</td><td>5–10%</td><td>—</td></tr>
+            <tr><td>Pré-ileal</td><td>2%</td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="o">
+        <div class="lbl o">REFERÊNCIAS TOPOGRÁFICAS</div>
+        <ul>
+          <li><strong>Ponto de McBurney:</strong> junção 1/3 externo + 2/3 interno da linha espíno-umbilical D</li>
+          <li><strong>Ponto de Lanz:</strong> junção 1/3 D + 1/3 médio da linha biespinal</li>
+          <li><strong>Base do apêndice:</strong> sempre onde as 3 tênias do cólon convergem</li>
+          <li><strong>Diâmetro normal:</strong> ≤6mm — &gt;6mm = patológico</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="p">
+        <div class="lbl p">⭐ VASCULARIZAÇÃO</div>
+        <ul class="p-list">
+          <li><strong>A. apendicular</strong> = ramo da A. ileocólica (A. mesentérica superior)</li>
+          <li>É uma <strong>artéria terminal</strong> — sem colateral → isquemia rápida!</li>
+          <li>V. apendicular → V. ileocólica → V. mesentérica sup. → <strong>V. Porta</strong></li>
+          <li>Pileflebite: trombose séptica da v. porta (rara mas grave)</li>
+        </ul>
+      </div>
+      <div class="c">
+        <div class="lbl c">DICA INTRAOP</div>
+        Seguir qualquer <strong>tênia</strong> do cólon → sempre convergem para a <strong>base</strong> do apêndice!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROW 3: Preparo + Trocateres ══ -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">04</span>Preparo & Posicionamento</div>
+    <div class="o">
+      <div class="lbl o">CHECKLIST PRÉ-OP</div>
+      <ul>
+        <li>Jejum: 6h sólidos / 2h líquidos claros (ERAS)</li>
+        <li><strong>ATB profilaxia:</strong> Cefazolina 1–2g IV + Metronidazol 500mg IV — na indução</li>
+        <li>Heparina SC + meia elástica (profilaxia TEP)</li>
+        <li>Cateter vesical: apenas se &gt;2h de cirurgia ou pelve densa</li>
+        <li>Consentimento: incluir possibilidade de conversão a aberta</li>
+      </ul>
+    </div>
+    <div class="o">
+      <div class="lbl o">POSIÇÃO NA MESA</div>
+      <ul>
+        <li>Decúbito dorsal horizontal (supino)</li>
+        <li>Braço D aduzido ao corpo · Braço E aberto (acesso venoso)</li>
+        <li><strong>Trendelenburg reverso 15–20° + inclinação lateral E 15°</strong><br>
+            → desloca alças do QID para melhor visualização</li>
+        <li>Cirurgião: à <strong>esquerda</strong> do paciente</li>
+        <li>Monitor: à direita do paciente, altura da cabeça</li>
+      </ul>
+    </div>
+    <div class="c">
+      <div class="lbl c">PNEUMOPERITÔNIO</div>
+      Agulha de Veress (umbigo 45–90° conforme IMC) ou técnica aberta de Hassan (reoperados/obesos) · CO₂ <strong>12–15 mmHg</strong> · câmera 0° ou 30°
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">05</span>Configuração dos Trocateres (3 portas)</div>
+    <div class="port-grid">
+      <div class="pcard">
+        <div class="pt">T1 — Óptica</div>
+        📍 Umbilical<br>
+        <strong>10–12 mm</strong><br>
+        Câmera 0° ou 30°
+      </div>
+      <div class="pcard">
+        <div class="pt">T2 — Trabalho</div>
+        📍 Suprapúbico<br>
+        <strong>5–10 mm</strong><br>
+        Dissecção + Endoloop
+      </div>
+      <div class="pcard">
+        <div class="pt">T3 — Preensão</div>
+        📍 FIE ou FID lateral<br>
+        <strong>5 mm</strong><br>
+        Pinça de preensão (aux.)
+      </div>
+    </div>
+    <div class="p" style="margin-top:.5rem;">
+      <div class="lbl p">⭐ PRINCÍPIO DE TRIANGULAÇÃO</div>
+      Trocateres formam triângulo com o alvo no centro. Evitar inserção em linha com a câmera. Transilluminação antes de inserir trocar lateral (vasos epigástricos).
+    </div>
+    <div class="o" style="margin-top:.5rem;">
+      <div class="lbl o">DEGERMAÇÃO</div>
+      Clorexidina alcoólica 0,5% · Campo: umbigo → púbis, flancos bilaterais · Campo fenestrado circular ao umbigo
+    </div>
+
+    <div class="block-title" style="margin-top:1rem;"><span class="bnum">06</span>Tratamento — Indicações & ATB</div>
+    <div class="tw">
+      <table>
+        <tr><th>Situação</th><th>ATB</th><th>Duração</th></tr>
+        <tr><td>Profilaxia (não complicada)</td><td>Cefazolina + Metronidazol IV</td><td>Dose única (até 24h)</td></tr>
+        <tr><td>Supurativa</td><td>Cefazolina + Metronidazol IV</td><td>24–48h pós-op</td></tr>
+        <tr><td>Gangrenosa / Perfurada</td><td>Piperacilina/tazobactam 4,5g q6h</td><td>4–7 dias pós-op</td></tr>
+        <tr><td>Abscesso periapendicular</td><td>ATB + drenagem percutânea</td><td>4–6 sem. → laparo eletiva</td></tr>
+      </table>
+    </div>
+    <div class="p" style="margin-top:.4rem;">
+      <div class="lbl p">⭐ ABSCESSO PERIAPENDICULAR</div>
+      ATB + drenagem percutânea → <strong>apendicectomia de intervalo (6–8 semanas)</strong>. Cirurgia imediata aumenta morbidade. <span class="banca">AMRIGS 2022</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROW 4: Técnica Passo a Passo ══ -->
+<div class="block">
+  <div class="block-title"><span class="bnum">07</span>Técnica Cirúrgica — Passo a Passo</div>
+
+  <div class="p" style="margin-bottom:.9rem;">
+    <div class="lbl p">⭐ SEQUÊNCIA — ALTA FREQUÊNCIA EM PROVAS</div>
+    <strong>P · I · E · T · L · S · E · R</strong> — Pneumo · Inspeciona · Expõe · Traciona · Liga meso · Secciona base · Extrai bag · Revisa/Lava
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="sn">1</div>
+      <div class="sc">
+        <div class="st">Pneumoperitônio & Introdução da Ótica</div>
+        Agulha de Veress ou Hassan no umbigo → CO₂ 12–15 mmHg → trocar 10–12mm → laparoscópio 30°. <strong>Teste de Palmer</strong> antes de insuflar (aspiração + injeção salina).
+      </div>
+    </li>
+    <li>
+      <div class="sn">2</div>
+      <div class="sc">
+        <div class="st">Inspeção da Cavidade & Diagnóstico Diferencial</div>
+        Exploração sistemática: fígado, vesícula, estômago, intestino, pelve. Em mulheres: ovários e tubas obrigatoriamente. Se apêndice normal → buscar outro diagnóstico.
+      </div>
+    </li>
+    <li>
+      <div class="sn">3</div>
+      <div class="sc">
+        <div class="st">Inserção dos Trocateres de Trabalho</div>
+        Sob visão direta: T2 suprapúbico (5–10mm) e T3 FIE ou FID lateral (5mm). Respeitar triangulação. Transilluminação para evitar vasos epigástricos.
+      </div>
+    </li>
+    <li>
+      <div class="sn">4</div>
+      <div class="sc">
+        <div class="st">Identificação & Exposição do Apêndice</div>
+        Inclinar mesa. Afastar alças com pinça de preensão pela FIE. Identificar ceco → <strong>seguir tênias do cólon até a base do apêndice</strong>. Apêndice retrocecal: elevar ceco medialmente + liberar reflexões peritoneais laterais.
+      </div>
+    </li>
+    <li>
+      <div class="sn">5</div>
+      <div class="sc">
+        <div class="st">Tração do Apêndice</div>
+        Pinça de Babcock ou Maryland (pela FIE) apreende a <strong>ponta</strong> do apêndice. Tração suave no sentido cefálico e medial para expor o mesoapêndice. <span style="color:var(--red);">Não apreender com força excessiva → risco de perfuração iatrogênica!</span>
+      </div>
+    </li>
+    <li>
+      <div class="sn">6</div>
+      <div class="sc">
+        <div class="st">Dissecção & Secção do Mesoapêndice</div>
+        Criar janela no mesoapêndice próximo à base. Opções:
+        <ul style="margin-top:.3rem;">
+          <li><strong>Bisturi harmônico (Ultracision®):</strong> hemostasia + corte simultâneos — método mais usado</li>
+          <li><strong>Clipes metálicos + tesoura:</strong> 2 proximais + 1 distal → seccionar</li>
+          <li><strong>Endostapler (GIA):</strong> inclui meso + apêndice — casos complicados</li>
+        </ul>
+        Progredir da base em direção à ponta, ligando a artéria apendicular.
+      </div>
+    </li>
+    <li>
+      <div class="sn">7</div>
+      <div class="sc">
+        <div class="st">Ligadura da Base — Endoloop®</div>
+        <div class="g2" style="margin-top:.3rem;gap:.5rem;">
+          <ol style="list-style:decimal;padding-left:1.1rem;font-size:12px;">
+            <li>Inserir Endoloop® pelo trocar suprapúbico</li>
+            <li>Passar alça ao redor do apêndice com pinça</li>
+            <li>Posicionar 1 cm proximal à base (evitar coto longo)</li>
+            <li>Apertar o nó pré-formado</li>
+            <li><strong>2 endoloops proximais + 1 distal</strong></li>
+          </ol>
+          <div class="c" style="margin:0;">
+            <div class="lbl c">2 + 1</div>
+            2 loops PROXIMAIS (lado ceco)<br>
+            + 1 loop DISTAL (lado apêndice)<br>
+            Cortar <strong>entre</strong> proximal e distal<br>
+            Coto: <strong>&lt;1 cm</strong>
+          </div>
+        </div>
+        <div class="p" style="margin-top:.4rem;">
+          <div class="lbl p">⭐ ENDOSTAPLER vs. ENDOLOOP</div>
+          Endostapler: preferido em base <strong>larga, inflamada ou edematosa</strong> (menor risco de fístula). Endoloop: mais custo-efetivo. <span class="banca">HCPA 2021</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="sn">8</div>
+      <div class="sc">
+        <div class="st">Secção do Apêndice</div>
+        Cortar entre os endoloops com tesoura ou energia. Cauterizar o coto (eletrocautério monopolar) ou aplicar solução iodada para reduzir contaminação local.
+      </div>
+    </li>
+    <li>
+      <div class="sn">9</div>
+      <div class="sc">
+        <div class="st">Extração — Sempre em Endobag!</div>
+        Colocar apêndice em Endobag. Retirar pelo trocar umbilical 10mm (ampliar fasciotomia se necessário). <strong>NUNCA extrair sem bag em apêndice perfurado!</strong>
+      </div>
+    </li>
+    <li>
+      <div class="sn">10</div>
+      <div class="sc">
+        <div class="st">Revisão de Hemostasia & Lavagem Peritoneal</div>
+        Inspecionar coto, loja cecal e mesoapêndice. Em perfuradas: lavagem com SF 0,9% morno &gt;3L nas goteiras paracólicas e pelve. Aspirar todo o líquido. Dreno Blake ou Penrose na goteira D se peritonite difusa.
+      </div>
+    </li>
+    <li>
+      <div class="sn">11</div>
+      <div class="sc">
+        <div class="st">Retirada dos Trocateres & Fechamento</div>
+        Último panorama. Desinsuflar progressivamente. Retirar trocateres sob visão (identificar sangramentos de parede). <strong>Fechar fáscia do trocar 10–12mm com Vicryl 0</strong> (prevenir hérnia). Pele: Monocryl 4-0 intradérmico.
+      </div>
+    </li>
+  </ol>
+
+  <div class="c">
+    <div class="lbl c">CRITÉRIOS DE CONVERSÃO PARA ABERTA</div>
+    Impossibilidade de identificar apêndice / estruturas com segurança · Sangramento não controlável · Envolvimento extenso do ceco · Suspeita de neoplasia (carcinoide &gt;2cm) · Aderências densas pós-cirurgia prévia. <strong>Conversão não é falha — é decisão segura!</strong>
+  </div>
+</div>
+
+<!-- ══ ROW 5: Instrumentação + Fios ══ -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">08</span>Instrumentação — Mão Direita vs. Esquerda</div>
+    <div class="o" style="margin-bottom:.6rem;">
+      <div class="lbl o">REGRA GERAL</div>
+      Cirurgião à <strong>esquerda</strong> do paciente · Mão D = instrumento ativo (dissecção/corte/energia) · Mão E = suporte (tração/exposição)
+    </div>
+    <div class="tw">
+      <table>
+        <tr>
+          <th>Momento</th>
+          <th style="color:var(--cyan);">🫲 Mão Esq.</th>
+          <th style="color:var(--orange);">🫱 Mão Dir.</th>
+        </tr>
+        <tr><td>Exposição apêndice</td><td>Babcock / Maryland — ponta do apêndice</td><td>Pinça apreensão — meso</td></tr>
+        <tr><td>Dissecção meso</td><td>Maryland — tração e contraposição</td><td>Bisturi harmônico / tesoura monopolar</td></tr>
+        <tr><td>Endoloop®</td><td>Maryland — passa alça ao redor</td><td>Endoloop aplicador — aperta nó</td></tr>
+        <tr><td>Secção base</td><td>Pinça apreensão — mantém tração</td><td>Tesoura laparoscópica angulada</td></tr>
+        <tr><td>Endobag</td><td>Maryland — abre e segura bag</td><td>Babcock — deposita apêndice</td></tr>
+        <tr><td>Lavagem</td><td>Cânula sucção-irrigação</td><td>Cânula sucção-irrigação</td></tr>
+        <tr><td>Fechamento fáscia</td><td>Kelly/Kocher — afasta borda</td><td>Porta-agulha + Vicryl 0</td></tr>
+      </table>
+    </div>
+    <div class="hands" style="margin-top:.75rem;">
+      <div class="hcard">
+        <div class="htitle">🫲 Instrumentos de Suporte (Mão E)</div>
+        <div class="hitem"><strong>Pinça de Babcock 5mm</strong> — apreensão atraumática (apêndice, alças)</div>
+        <div class="hitem"><strong>Pinça de Maryland</strong> — dissecção romba e tração precisa</div>
+        <div class="hitem"><strong>Grasper 5mm</strong> — tração geral de alças</div>
+        <div class="hitem"><strong>Cânula aspiração-irrigação</strong> — lavagem peritoneal</div>
+      </div>
+      <div class="hcard">
+        <div class="htitle">🫱 Instrumentos Ativos (Mão D)</div>
+        <div class="hitem"><strong>Bisturi harmônico / LigaSure 5mm</strong> — meso e hemostasia</div>
+        <div class="hitem"><strong>Tesoura monopolar 5mm</strong> — secção entre endoloops</div>
+        <div class="hitem"><strong>Endoloop® (PDS II ou Vicryl)</strong> — ligadura da base</div>
+        <div class="hitem"><strong>Endo-GIA 45mm</strong> — base larga / casos complicados</div>
+        <div class="hitem"><strong>Clipes de titânio</strong> — artéria apendicular isolada</div>
+        <div class="hitem"><strong>Porta-agulha laparoscópico</strong> — suturas intracorpóreas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">09</span>Tabela de Fios de Sutura</div>
+    <div class="tw">
+      <table>
+        <tr><th>Estrutura / Uso</th><th>Fio</th><th>Cal.</th><th>Técnica</th></tr>
+        <tr>
+          <td><strong>Ligadura da base (Endoloop)</strong></td>
+          <td>PDS II (polidioxanona) ← padrão<br>ou Vicryl (polyglactin)</td>
+          <td>0 ou 1</td>
+          <td>Endoloop pré-formado / nó extracorpóreo</td>
+        </tr>
+        <tr>
+          <td>Ligadura base (alt. intracorpórea)</td>
+          <td>Vicryl 2-0</td>
+          <td>2-0</td>
+          <td>Nó intracorpóreo (3 nós)</td>
+        </tr>
+        <tr>
+          <td><strong>Fáscia trocar 10–12mm</strong></td>
+          <td>Vicryl 0 (polyglactin 910)</td>
+          <td>0</td>
+          <td>Pontos simples ou em X</td>
+        </tr>
+        <tr>
+          <td>Subcutâneo</td>
+          <td>Monocryl 3-0 (poliglecaprone)</td>
+          <td>3-0</td>
+          <td>Pontos simples absorvíveis</td>
+        </tr>
+        <tr>
+          <td><strong>Pele</strong></td>
+          <td>Monocryl 4-0</td>
+          <td>4-0</td>
+          <td>Chuleio intradérmico (estética)</td>
+        </tr>
+        <tr>
+          <td>Sutura cecal (coto comprometido)</td>
+          <td>PDS 3-0 ou Vicryl 3-0</td>
+          <td>3-0</td>
+          <td>Bolsa de tabaco (purse-string) ou sutura em X</td>
+        </tr>
+      </table>
+    </div>
+    <div class="p" style="margin-top:.6rem;">
+      <div class="lbl p">⭐ HIGH-YIELD — FIOS QUE CAEM NA PROVA</div>
+      <ul class="p-list">
+        <li>Endoloop padrão: <strong>PDS II 0</strong> (absorvível, monofilamento, menor reação tecidual)</li>
+        <li>Fáscia do trocar: <strong>Vicryl 0</strong> — absorvível, não necessita retirada</li>
+        <li>Pele: <strong>Monocryl 4-0 intradérmico</strong> — resultado estético + não requer retirada <span class="banca">AMRIGS 2023</span></li>
+      </ul>
+    </div>
+
+    <div class="block-title" style="margin-top:1rem;"><span class="bnum">10</span>Classificação Intraoperatória</div>
+    <div class="tw">
+      <table>
+        <tr><th>Grau</th><th>Descrição</th><th>Conduta</th></tr>
+        <tr><td><strong>I — Catarral</strong></td><td>Hiperemia, edema leve</td><td>Cirurgia eletiva possível</td></tr>
+        <tr><td><strong>II — Flegmonosa</strong></td><td>Exsudato purulento, parede comprometida</td><td>Urgência</td></tr>
+        <tr><td><strong>III — Gangrenosa</strong></td><td>Necrose parietal, sem perfuração</td><td>Urgência imediata</td></tr>
+        <tr><td><strong>IV — Perfurada</strong></td><td>Perfuração franca, peritonite</td><td>Considerar conversão</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROW 6: Complicações ══ -->
+<div class="block">
+  <div class="block-title"><span class="bnum">11</span>Complicações</div>
+  <div class="comp-grid">
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Sangramento do Mesoapêndice</div>
+      Lesão da a. apendicular. Manejo: clip, bipolar ou harmônico. Conversão se não controlado. Taxa: 1–3%.
+    </div>
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Perfuração Iatrogênica</div>
+      Manipulação excessiva de apêndice inflamado. Lavagem extensa + ATB estendido. Aumenta risco de abscesso pós-op.
+    </div>
+    <div class="comp intra">
+      <div class="comp-type">⚡ Intraoperatório</div>
+      <div class="comp-head">Lesão de Estruturas Adjacentes</div>
+      Íleo terminal, ceco, ureteres (raro). Reconhecimento imediato. Sutura primária ou conversão.
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce (&lt;30d)</div>
+      <div class="comp-head">Abscesso Intra-Abdominal</div>
+      <span class="hl">Complicação MAIS COMUM pós laparo</span> (2–4% vs. 1% na aberta). FD: perfuração prévia, lavagem inadequada. Dx: TC. Tto: drenagem percutânea. <span class="banca">HCPA</span> <span class="banca">AMRIGS</span>
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce (&lt;30d)</div>
+      <div class="comp-head">Infecção do Sítio Cirúrgico</div>
+      ISC laparo: 1–3% (<span class="hl">MENOR</span> que aberta 3–8%). FD: apêndice perfurado, DM, obesidade. Tto: ATB ± drenagem.
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce</div>
+      <div class="comp-head">Fístula de Coto (Stump App.)</div>
+      Coto &gt;1cm pode inflamar. Incidência: ~0,2%. Clínica idêntica à apendicite. Tto: reoperação.
+    </div>
+    <div class="comp precoce">
+      <div class="comp-type">⏰ Pós-op Precoce</div>
+      <div class="comp-head">Pileflebite</div>
+      Trombose séptica da v. porta. Rara, grave. TC: defeito de enchimento. Tto: ATB + anticoagulação.
+    </div>
+    <div class="comp tardia">
+      <div class="comp-type">🕐 Tardias (&gt;30d)</div>
+      <div class="comp-head">Hérnia de Trocar</div>
+      Trocar ≥10mm não fechado. Incidência: 1–3%. Fechar fáscia com Vicryl 0. Tto: herniorrafia. <span class="banca">AMRIGS 2024</span>
+    </div>
+  </div>
+
+  <div class="p" style="margin-top:.75rem;">
+    <div class="lbl p">🎯 PÉROLA DE PROVA — CLÁSSICO DE TODAS AS BANCAS RS</div>
+    Abscesso intra-abdominal: <strong>MAIS COMUM na laparoscopia</strong> (2–4%) do que na aberta (1–2%).<br>
+    ISC: <strong>MENOS COMUM na laparoscopia</strong>. Esta <span class="hl">inversão</span> cai em todas as bancas! <span class="banca">HCPA 2019</span> <span class="banca">AMRIGS 2020</span> <span class="banca">GHC 2022</span>
+  </div>
+</div>
+
+<!-- ══ ROW 7: Mnemônicos + Bancas ══ -->
+<div class="g2">
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">12</span>Mnemônicos</div>
+    <div class="mnem-grid">
+      <div class="mcard">
+        <div class="mword">MANTRELS</div>
+        <div class="mline"><span class="ml">M</span>igração da dor para FID (1pt)</div>
+        <div class="mline"><span class="ml">A</span>norexia (1pt)</div>
+        <div class="mline"><span class="ml">N</span>áuseas/vômitos (1pt)</div>
+        <div class="mline"><span class="ml">T</span>enderness FID (2pt)</div>
+        <div class="mline"><span class="ml">R</span>ebote/Blumberg (1pt)</div>
+        <div class="mline"><span class="ml">E</span>levação temperatura (1pt)</div>
+        <div class="mline"><span class="ml">L</span>eucocitose (2pt)</div>
+        <div class="mline"><span class="ml">S</span>hift à esquerda (1pt)</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">≥7 opera · 5–6 observa · ≤4 improvável</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">P-I-E-T-L-S-E-R</div>
+        <div class="mline"><span class="ml">P</span>neumoperitônio</div>
+        <div class="mline"><span class="ml">I</span>nspeciona cavidade</div>
+        <div class="mline"><span class="ml">E</span>xpõe apêndice</div>
+        <div class="mline"><span class="ml">T</span>raciona apêndice</div>
+        <div class="mline"><span class="ml">L</span>iga mesoapêndice</div>
+        <div class="mline"><span class="ml">S</span>ecciona base (endoloop)</div>
+        <div class="mline"><span class="ml">E</span>xtrai em endobag</div>
+        <div class="mline"><span class="ml">R</span>evisa e lava</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">2 + 1</div>
+        <div class="mline"><span class="ml">2</span>Endoloops PROXIMAIS (ceco)</div>
+        <div class="mline"><span class="ml">+</span></div>
+        <div class="mline"><span class="ml">1</span>Endoloop DISTAL (apêndice)</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Cortar ENTRE proximal e distal. Coto &lt;1cm.</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">ABSCESSO↑ ISC↓</div>
+        <div class="mline" style="color:#cffafe;">Laparo → Abscesso IA <strong style="color:var(--orange)">MAIS ↑</strong></div>
+        <div class="mline" style="color:#cffafe;">Laparo → ISC <strong style="color:var(--cyan)">MENOS ↓</strong></div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Inversão clássica de prova. Decorar!</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">TENIA → BASE</div>
+        <div class="mline">Seguir qualquer <strong>tênia</strong> do cólon</div>
+        <div class="mline">↓</div>
+        <div class="mline">Convergem na <strong>base</strong> do apêndice</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Funciona mesmo em casos retrocecais ou aderidos!</div>
+      </div>
+      <div class="mcard">
+        <div class="mword">CEFA + METRO</div>
+        <div class="mline"><span class="ml">CEFA</span>zolina 1–2g IV</div>
+        <div class="mline">+</div>
+        <div class="mline"><span class="ml">METRO</span>nidazol 500mg IV</div>
+        <div style="margin-top:.5rem;font-size:11px;color:var(--text-dim);">Na indução. Dose única em não complicada. Gram- + anaeróbios.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="bnum">13</span>Temas de Prova por Banca</div>
+    <div class="tw">
+      <table>
+        <tr><th>Banca</th><th>Temas mais cobrados</th></tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">HCPA</span></td>
+          <td>Score de Alvarado · USG vs. TC vs. RNM na gestante · TNO (APPAC trial) · Abscesso periapendicular: manejo conservador · Complicações laparo</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">GHC</span></td>
+          <td>Indicação da laparo em mulheres férteis · Critérios de conversão · DD na mulher jovem · ATB: esquema e duração pós-perfuração</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">AMRIGS</span></td>
+          <td>Sequência de Murphy (dor → anorexia → vômitos) · Alvarado (cálculo) · Abscesso: drenagem → intervalo · Antibioticoprofilaxia · Hérnia de trocar</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">PUC-RS</span></td>
+          <td>TC — interpretar achados · Indicações laparo (grávida, obeso) · Endoloop vs. endostapler · Pileflebite</td>
+        </tr>
+        <tr>
+          <td><span class="banca" style="font-size:12px;">Santa Casa</span></td>
+          <td>Anatomia: posições + sinais clínicos · Classificação intraop (graus I–IV) · Endobag · Hérnia de trocar</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="p" style="margin-top:.75rem;">
+      <div class="lbl p">🎯 QUESTÕES-PADRÃO RECORRENTES</div>
+      <ol style="list-style:decimal;padding-left:1.25rem;">
+        <li style="margin-bottom:.4rem;">Mulher 24a, dor FID, leuco 14.000, USG inconclusivo → <em>TC abdome e pelve com contraste</em></li>
+        <li style="margin-bottom:.4rem;">Complicação mais frequente após laparo? → <em>Abscesso intra-abdominal (2–4%)</em></li>
+        <li style="margin-bottom:.4rem;">Por que artéria terminal é relevante? → <em>Sem colateral → isquemia rápida → gangrena acelerada</em></li>
+        <li style="margin-bottom:.4rem;">Por que fechar fáscia do trocar 10mm? → <em>Prevenir hérnia de trocar</em></li>
+        <li>Gestante 16sem com apendicite: imagem? Abordagem? → <em>RNM. Laparo 2º trimestre com adaptações (CO₂ ≤12mmHg, monitor fetal)</em></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- REFERÊNCIAS -->
+<div class="refs">
+  <strong>📚 Referências</strong>
+  Sabiston Textbook of Surgery, 21ª ed., Cap. 51 (Appendix). |
+  Zollinger's Atlas of Surgical Operations, 10ª ed., Op. 77. |
+  Netter's Atlas of Human Anatomy, 8ª ed., Prancha 267–270. |
+  APPAC Trial. JAMA. 2015;313(23):2340–2348. |
+  CODA Collaborative. NEJM. 2020;383(20):1907–1919. |
+  WSES Jerusalem Guidelines for Appendicitis. <em>World J Emerg Surg.</em> 2020. |
+  Lim JQI et al. Six-step Endoloop application. <em>Ann R Coll Surg Engl.</em> 2024.
+</div>
+
+</div><!-- /container -->
+</body>
+</html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js" integrity="sha512-iZ2ORl595Wx6miw+GuadDet4WQbdSWS3JLMoNfY8cRGoEFy6oT3G9IbcrBeL6AfkgpA51ETt/faX6yLV+/gFJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+      (function() {
+        const originalConsole = window.console;
+        window.console = {
+          log: (...args) => {
+            originalConsole.log(...args);
+            window.parent.postMessage({ type: 'console', message: args.join(' ') }, '*');
+          },
+          error: (...args) => {
+            originalConsole.error(...args);
+            window.parent.postMessage({ type: 'console', message: 'Error: ' + args.join(' ') }, '*');
+          },
+          warn: (...args) => {
+            originalConsole.warn(...args);
+            window.parent.postMessage({ type: 'console', message: 'Warning: ' + args.join(' ') }, '*');
+          }
+        };
+
+        let requestId = 0;
+        let callbacksMap = new Map();
+        let streamControllers = new Map();
+        
+        window.claude = {
+          complete: (prompt) => {
+            return new Promise((resolve, reject) => {
+              const id = requestId++;
+              callbacksMap.set(id, { resolve, reject });
+              window.parent.postMessage({ type: 'claudeComplete', id, prompt }, '*');
+            });
+          }
+        };
+
+        window.storage = {
+          get: (key, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = requestId++;
+              callbacksMap.set(id, { resolve, reject });
+              window.parent.postMessage({ type: 'storageGet', id, key, shared }, '*');
+            });
+          },
+          set: (key, value, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = requestId++;
+              callbacksMap.set(id, { resolve, reject });
+              window.parent.postMessage({ type: 'storageSet', id, key, value, shared }, '*');
+            });
+          },
+          delete: (key, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = requestId++;
+              callbacksMap.set(id, { resolve, reject });
+              window.parent.postMessage({ type: 'storageDelete', id, key, shared }, '*');
+            });
+          },
+          list: (prefix, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = requestId++;
+              callbacksMap.set(id, { resolve, reject });
+              window.parent.postMessage({ type: 'storageList', id, prefix, shared }, '*');
+            });
+          }
+        };
+
+        let pendingBlobs = new Map();
+        URL.createObjectURL = (blob) => {
+          // Store the blob and create an ID and URL for it
+          const blobId = `blob-${Date.now()}-${Math.random()}`;
+          pendingBlobs.set(blobId, blob);
+          return `blob-request://${blobId}`;
+        };
+
+        URL.revokeObjectURL = (url) => {
+          // Remove the blob from our store
+          const blobId = url.replace("blob-request://", "");
+          pendingBlobs.delete(blobId);
+        };
+
+        const getBlobFromURL = (url) => {
+          const blobId = url.replace("blob-request://", "");
+          return pendingBlobs.get(blobId);
+        };
+
+        // Override global fetch with streaming support
+        window.fetch = (url, init = {}) => {
+          return new Promise((resolve, reject) => {
+            const id = requestId++;
+            const channelId = `fetch-${id}-${Date.now()}`;
+            
+            callbacksMap.set(id, { 
+              resolve: (response) => {
+                // Create a ReadableStream for the response body
+                const stream = new ReadableStream({
+                  start(controller) {
+                    streamControllers.set(channelId, controller);
+                  },
+                  cancel() {
+                    streamControllers.delete(channelId);
+                  }
+                });
+                
+                // Create and return the Response with the stream
+                resolve(new Response(stream, {
+                  status: response.status,
+                  statusText: response.statusText,
+                  headers: response.headers
+                }));
+              },
+              reject,
+              channelId
+            });
+            
+            window.parent.postMessage({
+              type: 'proxyFetch',
+              id,
+              url,
+              init,
+              channelId
+            }, '*');
+          });
+        };
+
+        window.addEventListener('message', async (event) => {
+          if (event.data.type === 'takeScreenshot') {
+            const rootElement = document.getElementById('artifacts-component-root-html');
+            if (!rootElement) {
+              window.parent.postMessage({
+                type: 'screenshotError',
+                error: new Error('Root element not found'),
+              }, '*');
+            }
+            const screenshot = await htmlToImage.toPng(rootElement, {
+              imagePlaceholder:
+                "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdjePDgwX8ACOQDoNsk0PMAAAAASUVORK5CYII=",
+            });
+            window.parent.postMessage({
+              type: 'screenshotData',
+              data: screenshot,
+            }, '*');
+          } else if (event.data.type === 'claudeComplete') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.completion);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'proxyFetchResponse') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+              callbacksMap.delete(event.data.id);
+            } else {
+              // Initial response with headers, status, etc.
+              callback.resolve({
+                status: event.data.status,
+                statusText: event.data.statusText,
+                headers: event.data.headers
+              });
+              // Don't delete the callback yet if streaming
+              if (!event.data.body) {
+                callbacksMap.delete(event.data.id);
+              }
+            }
+          } else if (event.data.type === 'proxyFetchStream') {
+            // Handle streaming data chunks
+            const controller = streamControllers.get(event.data.channelId);
+            if (controller) {
+              if (event.data.error) {
+                controller.error(new Error(event.data.error));
+                streamControllers.delete(event.data.channelId);
+              } else if (event.data.done) {
+                controller.close();
+                streamControllers.delete(event.data.channelId);
+                // Clean up the callback
+                const callback = Array.from(callbacksMap.entries()).find(
+                  ([_, value]) => value.channelId === event.data.channelId
+                );
+                if (callback) {
+                  callbacksMap.delete(callback[0]);
+                }
+              } else if (event.data.chunk) {
+                controller.enqueue(new Uint8Array(event.data.chunk));
+              }
+            }
+          } else if (event.data.type === 'storageGet') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageSet') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageDelete') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageList') {
+            const callback = callbacksMap.get(event.data.id);
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          }
+        });
+
+        window.addEventListener('click', (event) => {
+          const isEl = event.target instanceof HTMLElement;
+          if (!isEl) return;
+    
+          // find ancestor links
+          const linkEl = event.target.closest("a");
+          if (!linkEl || !linkEl.href) return;
+    
+          event.preventDefault();
+          event.stopImmediatePropagation();
+    
+          if (linkEl.href.startsWith("blob-request:")) {
+            const blob = getBlobFromURL(linkEl.href);
+            if (!blob) return;
+            void blob.arrayBuffer().then((data) => {
+              window.parent.postMessage({
+                type: "downloadFile",
+                filename: linkEl.download,
+                data,
+                mimeType: blob.type || "application/octet-stream",
+              });
+            });
+          } else if (linkEl.href.startsWith("data:")) {
+            const [header, base64Data] = linkEl.href.split(",");
+            const mimeMatch = header.match(/data:([^;]+)/);
+            const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+            const binaryString = atob(base64Data);
+            const data = Uint8Array.from(binaryString, (c) =>
+              c.charCodeAt(0),
+            ).buffer;
+            window.parent.postMessage({
+              type: "downloadFile",
+              filename: linkEl.download,
+              data,
+              mimeType,
+            });
+          } else {
+            let linkUrl;
+            try {
+              linkUrl = new URL(linkEl.href);
+            } catch (error) {
+              return;
+            }
+    
+            if (linkUrl.hostname === window.location.hostname) return;
+      
+            window.parent.postMessage({
+              type: 'openExternal',
+              href: linkEl.href,
+            }, '*');
+          }
+      });
+
+        const originalOpen = window.open;
+        window.open = function (url) {
+          window.parent.postMessage({
+            type: "openExternal",
+            href: url,
+          }, "*");
+        };
+
+        window.addEventListener('error', (event) => {
+          window.parent.postMessage({ type: 'console', message: 'Uncaught Error: ' + event.message }, '*');
+        });
+      })();
+    </script>
+  
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Apendicectomia · POCKET</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --bg: #080810;
+    --bg2: #0d0d18;
+    --card: #10101c;
+    --border: #1a1a2e;
+    --orange: #ff8c42;
+    --orange-dim: rgba(255,140,66,0.13);
+    --purple: #b06ef3;
+    --purple-dim: rgba(176,110,243,0.13);
+    --cyan: #22d3ee;
+    --cyan-dim: rgba(34,211,238,0.11);
+    --text: #dde0f0;
+    --text-dim: #7a7a9a;
+    --red: #f87171;
+    --green: #34d399;
+    --yellow: #fbbf24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--bg2);
+    border-bottom: 2px solid var(--orange);
+    padding: 10px 14px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .top-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--orange), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .top-tag {
+    font-size: 10px;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+  }
+
+  /* TAB BAR */
+  .tab-bar {
+    display: flex;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .tab-btn.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+    background: var(--orange-dim);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* CONTENT AREA */
+  .content-area {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px;
+    display: none;
+  }
+  .content-area.active { display: block; }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* BLOCKS */
+  .block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .block-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bt-orange { color: var(--orange); border-color: rgba(255,140,66,0.25); }
+  .bt-purple { color: var(--purple); border-color: rgba(176,110,243,0.25); }
+  .bt-cyan { color: var(--cyan); border-color: rgba(34,211,238,0.25); }
+  .bt-red { color: var(--red); border-color: rgba(248,113,113,0.25); }
+  .bt-yellow { color: var(--yellow); border-color: rgba(251,191,36,0.25); }
+
+  /* HIGHLIGHT BADGES */
+  .badge-purple {
+    background: var(--purple-dim);
+    border: 1px solid rgba(176,110,243,0.3);
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #d0a8ff;
+  }
+  .badge-orange {
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,140,66,0.25);
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #ffb07a;
+  }
+  .badge-cyan {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #7ae8f8;
+  }
+
+  /* STEP LIST */
+  .steps { list-style: none; padding: 0; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 9px;
+    align-items: start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-n {
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,140,66,0.4);
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    width: 24px; height: 24px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* TABLE */
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .mini-table th {
+    background: var(--bg2);
+    padding: 5px 7px;
+    text-align: left;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-table td { padding: 5px 7px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .mini-table tr:hover td { background: var(--bg2); }
+
+  /* HAND GRID */
+  .hand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .hand-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; }
+  .hand-head { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+  .hh-r { color: var(--orange); }
+  .hh-l { color: var(--cyan); }
+  .hand-row { font-size: 11px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .hand-row:last-child { border-bottom: none; }
+  .hand-moment { font-size: 9.5px; color: var(--text-dim); display: block; margin-top: 1px; }
+
+  /* COMP GRID */
+  .comp-section { margin-bottom: 10px; }
+  .comp-head { font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; }
+  .ch-red { color: var(--red); }
+  .ch-yellow { color: var(--yellow); }
+  .ch-dim { color: var(--text-dim); }
+  .comp-list { list-style: none; padding: 0; }
+  .comp-list li { font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .comp-list li:last-child { border-bottom: none; }
+
+  /* MNEM */
+  .mnem-block {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(34,211,238,0.2);
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .mnem-title { font-size: 11px; font-weight: 700; color: var(--cyan); margin-bottom: 7px; }
+  .mnem-body { font-size: 12px; line-height: 1.9; }
+  .mnem-key { color: var(--orange); font-weight: 700; }
+
+  /* SCORE BAR */
+  .score-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .score-chip {
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .sc-green { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+  .sc-yellow { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+  .sc-red { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+
+  .orange { color: var(--orange); }
+  .purple { color: var(--purple); }
+  .cyan { color: var(--cyan); }
+  .dim { color: var(--text-dim); }
+  b.o { color: var(--orange); }
+  b.p { color: var(--purple); }
+  b.c { color: var(--cyan); }
+
+  /* BANCA TAGS */
+  .btag {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-left: 3px;
+  }
+  .bh { background: rgba(176,110,243,0.2); color: #c084fc; }
+  .ba { background: rgba(255,140,66,0.18); color: var(--orange); }
+  .bs { background: rgba(34,211,238,0.15); color: var(--cyan); }
+  .bp { background: rgba(52,211,153,0.15); color: var(--green); }
+  .bg { background: rgba(251,191,36,0.15); color: var(--yellow); }
+
+  /* ALVARADO INLINE */
+  .alv-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .alv-row:last-child { border-bottom: none; }
+  .alv-pts { font-weight: 700; color: var(--orange); }
+
+</style>
+</head>
+<body id="artifacts-component-root-html">
+<div class="wrapper">
+
+  <div class="top-bar">
+    <div class="top-title">APENDICECTOMIA</div>
+    <div class="top-tag">OR · POCKET</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab(&#39;dx&#39;)">🩺 DX</button>
+    <button class="tab-btn" onclick="showTab(&#39;prep&#39;)">🛏 PREP</button>
+    <button class="tab-btn" onclick="showTab(&#39;steps&#39;)">🔪 PASSOS</button>
+    <button class="tab-btn" onclick="showTab(&#39;hands&#39;)">🤲 MÃOS</button>
+    <button class="tab-btn" onclick="showTab(&#39;fios&#39;)">🧵 FIOS</button>
+    <button class="tab-btn" onclick="showTab(&#39;comp&#39;)">⚠️ COMP</button>
+    <button class="tab-btn" onclick="showTab(&#39;mnem&#39;)">🧠 COLA</button>
+  </div>
+
+  <!-- ══════════ TAB: DX ══════════ -->
+  <div class="content-area active" id="tab-dx">
+
+    <div class="block">
+      <div class="block-title bt-orange">Quadro Clínico Clássico</div>
+      <ol class="steps">
+        <li><div class="step-n">1</div> <div>Anorexia — 1º sinal</div></li>
+        <li><div class="step-n">2</div> <div>Dor periumbilical → migra para FID (12–24h)</div></li>
+        <li><div class="step-n">3</div> <div>Náuseas / vômitos (APÓS a dor)</div></li>
+        <li><div class="step-n">4</div> <div>Febre 37,5–38,5°C</div></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">Score de Alvarado <span class="btag bh">HCPA</span><span class="btag ba">AMRIGS</span></div>
+      <div class="alv-row"><span>Migração da dor FID</span><span class="alv-pts">2</span></div>
+      <div class="alv-row"><span>Anorexia</span><span class="alv-pts">1</span></div>
+      <div class="alv-row"><span>Náusea/vômito</span><span class="alv-pts">1</span></div>
+      <div class="alv-row"><span>Dor FID à palpação</span><span class="alv-pts">2</span></div>
+      <div class="alv-row"><span>Rebote</span><span class="alv-pts">1</span></div>
+      <div class="alv-row"><span>T &gt; 37,3°C</span><span class="alv-pts">1</span></div>
+      <div class="alv-row"><span>Leucocitose &gt; 10.000</span><span class="alv-pts">2</span></div>
+      <div style="margin-top:8px;">
+        <div class="score-bar">
+          <span class="score-chip sc-red">7–10 → OPERAR</span>
+          <span class="score-chip sc-yellow">5–6 → IMAGEM</span>
+          <span class="score-chip sc-green">&lt;5 → EXCLUÍDA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-orange">Sinais Físicos</div>
+      <table class="mini-table">
+        <thead><tr><th>Sinal</th><th>Manobra</th></tr></thead>
+        <tbody>
+          <tr><td class="orange">Blumberg</td><td>Soltar rápido = piora</td></tr>
+          <tr><td>Rovsing</td><td>Comprimir FIE → dói FID</td></tr>
+          <tr><td>Psoas</td><td>Estender coxa D = dor</td></tr>
+          <tr><td>Obturador</td><td>Rot. interna quadril D = dor</td></tr>
+          <tr><td>Dumphy</td><td>Tosse = piora</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">Imagem <span class="btag bh">HCPA</span><span class="btag bp">PUC</span></div>
+      <div class="alv-row"><span class="orange">TC (adultos)</span><span class="dim">Padrão ouro</span></div>
+      <div class="alv-row"><span>USG</span><span class="dim">Criança / gestante 1ª escolha</span></div>
+      <div class="alv-row"><span>RNM</span><span class="dim">Gestante se USG inconclusivo</span></div>
+      <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">
+        TC: apêndice &gt;7mm, parede &gt;2mm, gordura densificada, sinal do alvo
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-cyan">Diagnóstico Diferencial Chave</div>
+      <div class="alv-row"><span>Mulher fértil</span><span class="dim">Ectópica, DIP, cisto roto</span></div>
+      <div class="alv-row"><span>Criança</span><span class="dim">Adenite mesentérica</span></div>
+      <div class="alv-row"><span>Idoso</span><span class="orange">Neoplasia de cólon!</span></div>
+      <div class="alv-row"><span>Qualquer</span><span class="dim">ITU, Crohn terminal</span></div>
+    </div>
+
+    <div class="badge-purple">
+      <b class="btag ba" style="font-size:10px">AMRIGS</b> Paciente nas provas = homem 20–30 anos, FID + anorexia + leucocitose
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: PREP ══════════ -->
+  <div class="content-area" id="tab-prep">
+
+    <div class="block">
+      <div class="block-title bt-orange">Posição do Paciente</div>
+      <div class="badge-orange">Decúbito dorsal (supino) — ambas as técnicas</div>
+      <ul class="comp-list">
+        <li>Laparoscópica: braço esquerdo aduzido ao corpo</li>
+        <li>Intraop: Trendelenburg reverso + lat. esquerdo → expõe FID</li>
+        <li>Membros fixados + coxins de proteção</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-orange">Preparo Pré-Operatório</div>
+      <ul class="comp-list">
+        <li>Jejum: 6h sólidos / 2h líquidos claros</li>
+        <li>Acesso venoso calibroso</li>
+        <li>Sonda vesical: se perfurado ou pélvico</li>
+        <li>ATB profilaxia: <b class="o">Cefazolina 2g IV</b> 30–60min antes</li>
+        <li>Meia compressiva + heparina (se risco TVP)</li>
+        <li>Placa bisturi elétrico: coxa ipsilateral</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">Antibióticos por Situação <span class="btag bh">HCPA</span><span class="btag ba">AMRIGS</span></div>
+      <table class="mini-table">
+        <thead><tr><th>Situação</th><th>ATB de escolha</th></tr></thead>
+        <tbody>
+          <tr><td>Profilaxia</td><td class="orange">Cefazolina + Metro</td></tr>
+          <tr><td>Terapêutico</td><td>Ceftriaxona + Metro</td></tr>
+          <tr><td class="purple">Perfuração</td><td class="purple">Pip-Tazo 4,5g 8/8h</td></tr>
+          <tr><td>Plastrão</td><td>Ceftriaxona + Metro 14d</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-cyan">Classificação de Gravidade</div>
+      <div class="alv-row"><span class="orange">I Flegmonosa</span><span class="dim">Edema/hiperemia</span></div>
+      <div class="alv-row"><span class="orange">II Supurativa</span><span class="dim">Pus local</span></div>
+      <div class="alv-row"><span class="yellow">III Gangrenosa</span><span class="dim">Necrose</span></div>
+      <div class="alv-row"><span class="red">IV Perfurada</span><span class="dim">Peritonite</span></div>
+      <div class="alv-row"><span class="purple">V Plastrão</span><span class="dim">Conservador → eletivo 6–8sem</span></div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-orange">Equipe Laparoscópica</div>
+      <ul class="comp-list">
+        <li>Cirurgião: entre pernas / esquerda do px</li>
+        <li>Assistente: esquerda do px</li>
+        <li>Instrumentador: direita</li>
+        <li>Monitor: direita / cabeça (FID)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: STEPS ══════════ -->
+  <div class="content-area" id="tab-steps">
+
+    <div class="block">
+      <div class="block-title bt-orange">A. Aberta — McBurney</div>
+      <ol class="steps">
+        <li><div class="step-n">1</div><div><b>Incisão McBurney</b> — oblíqua 5–7cm, 1/3 EIAS-umbigo</div></li>
+        <li><div class="step-n">2</div><div>Bisturi pele + subcutâneo → hemostasia</div></li>
+        <li><div class="step-n">3</div><div>Aponeurose oblíquo externo → divulsão romba dos músculos</div></li>
+        <li><div class="step-n">4</div><div>Abertura peritônio com Kocher + tesoura → cultura se pus</div></li>
+        <li><div class="step-n">5</div><div>Exteriorizar ceco → seguir <b class="o">tênia livre</b> até apêndice</div></li>
+        <li><div class="step-n">6</div><div>Apreensão pela ponta com <b>Babcock</b> → elevar</div></li>
+        <li><div class="step-n">7</div><div><b>Ligadura do mesoapêndice</b> — Vicryl 2-0, laqueando a. apendicular</div></li>
+        <li><div class="step-n">8</div><div><b>Clampeamento da base</b> — Kelly curvo, ligar Vicryl 2-0 no sulco</div></li>
+        <li><div class="step-n">9</div><div>Secção com bisturi entre ligaduras → cautério na mucosa</div></li>
+        <li><div class="step-n">10</div><div>Bolsa de tabaco Vicryl 3-0 → invaginação do coto (opcional)</div></li>
+        <li><div class="step-n">11</div><div>Hemostasia + lavagem + contagem</div></li>
+        <li><div class="step-n">12</div><div><b>Fechamento:</b> peritônio → músculos → aponeurose → subcut → pele</div></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">B. Laparoscópica — 3 Trocartes <span class="btag bh">HCPA</span><span class="btag bs">SANTA</span></div>
+      <ol class="steps">
+        <li><div class="step-n">1</div><div>Pneumoperitônio Hasson umbilical → 12–15 mmHg CO₂</div></li>
+        <li><div class="step-n">2</div><div>Trocarte umbilical 10/12mm → câmera → inspeção geral</div></li>
+        <li><div class="step-n">3</div><div>2º trocarte suprapúbico 5mm → assistente</div></li>
+        <li><div class="step-n">4</div><div>3º trocarte FIE 5mm (ou 12mm para stapler) → cirurgião MD</div></li>
+        <li><div class="step-n">5</div><div>Trendelenburg + lat. esquerdo → identificar apêndice pela tênia</div></li>
+        <li><div class="step-n">6</div><div>Babcock laparoscópico agarra ponta → elevar apêndice</div></li>
+        <li><div class="step-n">7</div><div><b>Abertura meso</b> com gancho → clipar ou selar a. apendicular</div></li>
+        <li><div class="step-n">8</div><div><b>2 Endoloops</b> na base (ceco-side) + 1 distal; ou Endo-GIA 45mm</div></li>
+        <li><div class="step-n">9</div><div>Tesoura entre loops → cautério na mucosa</div></li>
+        <li><div class="step-n">10</div><div>Retirada em saco → via trocarte umbilical</div></li>
+        <li><div class="step-n">11</div><div>Inspeção + lavagem + aspirar CO₂</div></li>
+        <li><div class="step-n">12</div><div>Fechar aponeurose umbilical Vicryl 1 → pele Monocryl 4-0</div></li>
+      </ol>
+    </div>
+
+    <div class="badge-orange">
+      Conversão → aberta: retrocecal aderido, sangramento, dúvida anatômica, plastrão extenso
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: HANDS ══════════ -->
+  <div class="content-area" id="tab-hands">
+
+    <div class="block">
+      <div class="block-title bt-orange">Técnica Aberta</div>
+      <div class="hand-grid">
+        <div class="hand-block">
+          <div class="hand-head hh-r">✋ MÃO D (ativa)</div>
+          <div class="hand-row">Bisturi lâm.23 <span class="hand-moment">Pele</span></div>
+          <div class="hand-row">Eletrocautério <span class="hand-moment">Hemostasia</span></div>
+          <div class="hand-row">Tesoura Metz. <span class="hand-moment">Peritônio/fios</span></div>
+          <div class="hand-row">Babcock/Duval <span class="hand-moment">Apreensão apên.</span></div>
+          <div class="hand-row">Kelly curva <span class="hand-moment">Base / meso</span></div>
+          <div class="hand-row">Porta-agulhas <span class="hand-moment">Suturas</span></div>
+          <div class="hand-row">Bisturi lâm.15 <span class="hand-moment">Secção apên.</span></div>
+        </div>
+        <div class="hand-block">
+          <div class="hand-head hh-l">🤚 MÃO E (suporte)</div>
+          <div class="hand-row">Kocher/Allis <span class="hand-moment">Tração pele/apon.</span></div>
+          <div class="hand-row">Richardson <span class="hand-moment">Afastamento</span></div>
+          <div class="hand-row">Adson anat. <span class="hand-moment">Suturas superf.</span></div>
+          <div class="hand-row">Kelly reta <span class="hand-moment">Contratração meso</span></div>
+          <div class="hand-row">Aspirador <span class="hand-moment">Fluidos</span></div>
+          <div class="hand-row">Compressa <span class="hand-moment">Proteção alças</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">Técnica Laparoscópica</div>
+      <div class="hand-grid">
+        <div class="hand-block">
+          <div class="hand-head hh-r">✋ MÃO D (FIE)</div>
+          <div class="hand-row">Gancho monopolar <span class="hand-moment">Meso / cautério</span></div>
+          <div class="hand-row">Clipador lap. <span class="hand-moment">A. apendicular</span></div>
+          <div class="hand-row">Endoloop aplic. <span class="hand-moment">Base (2 loops)</span></div>
+          <div class="hand-row">Tesoura lap. <span class="hand-moment">Secção</span></div>
+          <div class="hand-row">Endo-GIA 45mm <span class="hand-moment">Alternativa stapler</span></div>
+        </div>
+        <div class="hand-block">
+          <div class="hand-head hh-l">🤚 MÃO E (FID/púbis)</div>
+          <div class="hand-row">Babcock lap. <span class="hand-moment">Tração apêndice</span></div>
+          <div class="hand-row">Maryland <span class="hand-moment">Dissecção meso</span></div>
+          <div class="hand-row">Aspirador-irrig. <span class="hand-moment">Pus / lavagem</span></div>
+          <div class="hand-row">Saco endosc. <span class="hand-moment">Retirada apêndice</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: FIOS ══════════ -->
+  <div class="content-area" id="tab-fios">
+
+    <div class="block">
+      <div class="block-title bt-orange">Tabela de Fios</div>
+      <table class="mini-table">
+        <thead>
+          <tr><th>Estrutura</th><th>Fio</th><th>Cal.</th><th>Técnica</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="orange">Artéria / Meso</td><td>Vicryl</td><td>2-0</td><td>Ligadura dupla</td></tr>
+          <tr><td class="orange">Base apêndice</td><td>Vicryl / Endoloop</td><td>2-0</td><td>2 loops ceco-side</td></tr>
+          <tr><td>Bolsa tabaco</td><td>Vicryl / Seda</td><td>3-0</td><td>Chuleio em bolsa</td></tr>
+          <tr><td>Peritônio</td><td>Vicryl</td><td>2-0</td><td>Chuleio contínuo</td></tr>
+          <tr><td class="cyan">Aponeurose</td><td>Nylon / PDS</td><td>1</td><td>Pontos simples</td></tr>
+          <tr><td>Subcutâneo</td><td>Vicryl</td><td>3-0</td><td>Pts simples</td></tr>
+          <tr><td class="cyan">Pele aberta</td><td>Nylon</td><td>4-0</td><td>Pts simples</td></tr>
+          <tr><td class="cyan">Pele laparosc.</td><td>Monocryl</td><td>4-0</td><td>Intradérmico</td></tr>
+          <tr><td>Apon. umbilical</td><td>Vicryl</td><td>1</td><td>Pts X / simples</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="badge-cyan">
+      MESO/BASE → Vicryl 2-0 | APONEUROSE → Nylon 1 | PELE → Nylon 4-0 / Monocryl 4-0
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-purple">Endo-GIA: quando usar? <span class="btag ba">AMRIGS</span></div>
+      <ul class="comp-list">
+        <li>Base apendicular larga ou gangrenosa</li>
+        <li>Quando Endoloops não fecham adequadamente</li>
+        <li>Reduz tempo cirúrgico; custo maior</li>
+        <li>Sem diferença em complicações vs. loops (evidência grau A)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: COMP ══════════ -->
+  <div class="content-area" id="tab-comp">
+
+    <div class="block">
+      <div class="comp-section">
+        <div class="comp-head ch-red">⚡ INTRAOPERATÓRIAS</div>
+        <ul class="comp-list">
+          <li>🔴 Sangramento do meso → clip / ligadura adicional</li>
+          <li>🔴 Lesão do ceco → rafia Vicryl 3-0</li>
+          <li>🔴 Lesão íleo terminal → rafia ou ressecção</li>
+          <li>🔴 Lesão ureteral D → urologia (rara)</li>
+          <li>🔴 Contaminação → lavagem exaustiva SF morno</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="comp-section">
+        <div class="comp-head ch-yellow">⏰ PÓS-OP PRECOCE (&lt;30d)</div>
+        <ul class="comp-list">
+          <li class="orange">⭐ ISC — mais comum (3–10% perfurados) <span class="btag bh">HCPA</span></li>
+          <li class="purple">⭐ Abscesso intra-abd (3–4%) → TC + drenagem perc. <span class="btag bs">SANTA</span></li>
+          <li>Fístula cecal — ligadura insuficiente</li>
+          <li>Íleo paralítico — + em perfurados</li>
+          <li>Hematoma de ferida</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="comp-section">
+        <div class="comp-head ch-dim">🕐 PÓS-OP TARDIAS</div>
+        <ul class="comp-list">
+          <li>Hérnia incisional (baixa em McBurney)</li>
+          <li>Obstrução por bridas</li>
+          <li>Infertilidade feminina (perfuradas)</li>
+          <li>Síndrome do coto apendicular</li>
+          <li class="purple">Pileflebite — trombose séptica da porta <span class="btag bh">HCPA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="badge-orange">
+      Abscesso pós-op: TC + drenagem percutânea + ATB. Reoperação só se falha percutânea.
+    </div>
+
+    <div class="badge-purple">
+      Lap vs. Aberta: menor ISC na lap (50%↓), mesma incidência de abscesso intra-abd <span class="btag bh">HCPA</span><span class="btag bs">SANTA</span>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TAB: MNEM ══════════ -->
+  <div class="content-area" id="tab-mnem">
+
+    <div class="mnem-block">
+      <div class="mnem-title">MANTRELS — Alvarado</div>
+      <div class="mnem-body">
+        <span class="mnem-key">M</span>igration | <span class="mnem-key">A</span>norexia | <span class="mnem-key">N</span>ausea<br>
+        <span class="mnem-key">T</span>enderness RIF | <span class="mnem-key">R</span>ebound<br>
+        <span class="mnem-key">E</span>levated temp | <span class="mnem-key">L</span>eukocytosis | <span class="mnem-key">S</span>hift<br>
+        <span style="color:var(--orange);font-size:11px;">M + T + L = 2 pts cada!</span>
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">TÊNIA LIVRE = GPS</div>
+      <div class="mnem-body">
+        Seguir a tênia livre do ceco → sempre chega na base do apêndice independente da posição
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">3 TROCARTES — UPF</div>
+      <div class="mnem-body">
+        <span class="mnem-key">U</span>mbigo 10mm — câmera<br>
+        <span class="mnem-key">P</span>úbis 5mm — assistente<br>
+        <span class="mnem-key">F</span>IE 5mm — cirurgião MD
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">Artéria: AMS → Ileocólica → Apendicular</div>
+      <div class="mnem-body">
+        Aorta → AMS → Ileocólica → <span class="mnem-key">Apendicular</span><br>
+        Drena via: Veia porta → risco de <span style="color:var(--red)">pileflebite</span>
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">FGSPP — Graus</div>
+      <div class="mnem-body">
+        <span class="mnem-key">F</span>legmonosa → <span class="mnem-key">S</span>upurativa<br>→ <span class="mnem-key">G</span>angrenosa → <span class="mnem-key">P</span>erfurada → <span class="mnem-key">P</span>lastrão
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">Posições do Apêndice</div>
+      <div class="mnem-body">
+        <span class="mnem-key">65–70%</span> Retrocecal (+ comum)<br>
+        <span class="mnem-key">25%</span> Pélvico<br>
+        <span class="mnem-key">5%</span> Pré/Pós-ileal<br>
+        <span style="color:var(--red)">Situs inversus → dor em FIE!</span>
+      </div>
+    </div>
+
+    <div class="mnem-block">
+      <div class="mnem-title">Fios Rápidos</div>
+      <div class="mnem-body">
+        Meso/Base → <span class="mnem-key">Vicryl 2-0</span><br>
+        Aponeurose → <span class="mnem-key">Nylon 1</span><br>
+        Pele aberta → <span class="mnem-key">Nylon 4-0</span><br>
+        Pele lap → <span class="mnem-key">Monocryl 4-0</span>
+      </div>
+    </div>
+
+    <div class="badge-purple">
+      <b>TNO válido para apendicite não-complicada</b> (WSES 2020). Sucesso 88% / Recidiva 14–39% <span class="btag bh">HCPA</span><span class="btag bp">PUC</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.content-area').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+
+</body></html>
